@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DSA Pattern Sheet — Arrays · Linked Lists · Trees · Graphs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e10;
+    --panel: #161618;
+    --panel-2: #1d1d20;
+    --ink: #f3efe6;
+    --muted: #8c887e;
+    --line: #2a2a2e;
+    --accent: #ffcb47;
+    --easy: #6cd97e;
+    --med: #ffb547;
+    --hard: #ff6b6b;
+    --array: #ff8a3d;
+    --list: #6dd3ff;
+    --tree: #82e09a;
+    --graph: #c08bff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: 'JetBrains Mono', monospace; }
+  body {
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(255,203,71,0.06), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(192,139,255,0.05), transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(130,224,154,0.04), transparent 60%);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 48px 28px 80px; }
+
+  header.hero {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 28px;
+    margin-bottom: 32px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: end;
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 0.95;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  h1 .accent { color: var(--accent); font-style: italic; font-weight: 400; }
+  .sub {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 560px;
+    line-height: 1.6;
+    margin-top: 16px;
+  }
+
+  .stats {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stats .big {
+    font-family: 'Fraunces', serif;
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .stats .lbl { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .progress-bar {
+    width: 240px;
+    height: 4px;
+    background: var(--panel);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--easy), var(--accent));
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+    align-items: center;
+  }
+  .pill {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  .pill.active { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 700; }
+  .search-input {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 12px;
+    border-radius: 999px;
+    min-width: 200px;
+    flex: 1;
+    max-width: 320px;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+  .reset-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    cursor: pointer;
+    margin-left: auto;
+  }
+  .reset-btn:hover { color: var(--hard); border-color: var(--hard); }
+
+  .topic-section { margin-bottom: 48px; }
+  .topic-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .topic-title {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .topic-count {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .pattern-block {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .pattern-head {
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    background: var(--panel-2);
+    transition: background 0.15s;
+  }
+  .pattern-head:hover { background: #232328; }
+  .pattern-name {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .pattern-meta { font-size: 10px; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+  .chev { transition: transform 0.2s; color: var(--muted); }
+  .pattern-block.open .chev { transform: rotate(90deg); }
+
+  .pattern-body { display: none; padding: 4px 0 8px; }
+  .pattern-block.open .pattern-body { display: block; }
+
+  .q-row {
+    display: grid;
+    grid-template-columns: 32px 1fr auto auto;
+    gap: 14px;
+    align-items: center;
+    padding: 10px 18px;
+    border-top: 1px solid var(--line);
+    transition: background 0.1s;
+  }
+  .q-row:hover { background: rgba(255,203,71,0.03); }
+  .q-row.done { opacity: 0.45; }
+  .q-row.done .q-title { text-decoration: line-through; text-decoration-color: var(--muted); }
+
+  .chk {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--line);
+    border-radius: 3px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .chk:hover { border-color: var(--accent); }
+  .chk.checked { background: var(--accent); border-color: var(--accent); }
+  .chk.checked::after { content: '✓'; color: #111; font-weight: 800; font-size: 13px; }
+
+  .q-title { font-size: 13px; line-height: 1.4; }
+  .q-diff {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+  .q-diff.easy { background: rgba(108,217,126,0.15); color: var(--easy); }
+  .q-diff.med  { background: rgba(255,181,71,0.15); color: var(--med); }
+  .q-diff.hard { background: rgba(255,107,107,0.15); color: var(--hard); }
+
+  .q-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    border-radius: 999px;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .q-link:hover { color: var(--accent); border-color: var(--accent); }
+  .q-link.gfg:hover { color: #6cd97e; border-color: #6cd97e; }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer .legend { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  footer .legend span { display: flex; align-items: center; gap: 6px; }
+
+  /* === Company tags === */
+  .q-main { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .q-cos { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+  .co-tag {
+    font-size: 9px;
+    letter-spacing: 0.05em;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.035);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .co-tag:hover { transform: translateY(-1px); }
+  .co-tag.faang {
+    background: rgba(255,203,71,0.07);
+    border-color: rgba(255,203,71,0.18);
+    color: rgba(255,203,71,0.85);
+  }
+  .co-tag.indian {
+    background: rgba(108,217,126,0.06);
+    border-color: rgba(108,217,126,0.18);
+    color: rgba(108,217,126,0.85);
+  }
+  .company-filter {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    border-radius: 999px;
+    cursor: pointer;
+    min-width: 130px;
+  }
+  .company-filter:focus { outline: none; border-color: var(--accent); }
+  .company-filter option { background: var(--panel); color: var(--ink); }
+
+  /* === Cheat sheet === */
+  .cheat-section { margin-bottom: 56px; }
+  .cheat-title {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+  }
+  .cheat-sub {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0 0 22px;
+    max-width: 720px;
+  }
+  .cat-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 17px;
+    margin: 28px 0 12px;
+    color: var(--ink);
+    padding-left: 10px;
+    border-left: 2px solid var(--accent);
+  }
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .cheat-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 16px 18px;
+    transition: border-color 0.15s;
+  }
+  .cheat-card:hover { border-color: var(--accent); }
+  .ds-name {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--accent);
+    letter-spacing: -0.005em;
+  }
+  .field-label {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 10px;
+    margin-bottom: 3px;
+  }
+  .field-val {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .field-val.muted { color: var(--muted); font-style: italic; font-size: 11px; }
+  .cheat-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-bottom: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .cheat-table th {
+    text-align: left;
+    padding: 12px 14px;
+    background: var(--panel-2);
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cheat-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  .cheat-table tr:last-child td { border-bottom: none; }
+  .cheat-table tr:hover td { background: rgba(255,203,71,0.03); }
+  .ds-cell { font-weight: 500; font-size: 12px; }
+  .note-cell { color: var(--muted); font-size: 11px; }
+  .complexity {
+    font-family: 'JetBrains Mono', monospace;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    display: inline-block;
+  }
+  .c-best { background: rgba(108,217,126,0.18); color: #6cd97e; }
+  .c-good { background: rgba(166,217,108,0.15); color: #b7e08a; }
+  .c-mid  { background: rgba(255,181,71,0.15); color: #ffb547; }
+  .c-warn { background: rgba(255,140,71,0.18); color: #ffaa55; }
+  .c-bad  { background: rgba(255,107,107,0.15); color: #ff6b6b; }
+  .c-vbad { background: rgba(255,80,80,0.25); color: #ff5050; }
+  .c-na   { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+  .stable-yes { color: var(--easy); font-weight: 500; font-size: 11px; }
+  .stable-no  { color: var(--hard); font-weight: 500; font-size: 11px; }
+
+  @media (max-width: 700px) {
+    .wrap { padding: 28px 16px 60px; }
+    header.hero { grid-template-columns: 1fr; }
+    .stats { align-items: flex-start; }
+    .progress-bar { width: 100%; }
+    .q-row { grid-template-columns: 24px 1fr; row-gap: 8px; }
+    .q-diff, .q-link { grid-column: span 1; justify-self: start; }
+    .q-row > .q-main { grid-column: 2 / -1; }
+    .q-row > .chk { grid-column: 1; grid-row: 1 / span 2; }
+    .q-row > .q-diff { grid-column: 2; }
+    .q-row > .q-link { grid-column: 2; }
+    .reset-btn { margin-left: 0; }
+    .search-input { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Pattern-based · Curated · Interview-grade</div>
+      <h1>The DSA <span class="accent">Sheet</span>.</h1>
+      <p class="sub">Every recurring pattern across Arrays, Linked Lists, Trees, and Graphs — with the canonical problems that teach each one. Click a row to mark it done; progress persists locally.</p>
+    </div>
+    <div class="stats">
+      <div class="big" id="doneCount">0</div>
+      <div class="lbl">of <span id="totalCount">0</span> solved</div>
+      <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <button class="pill active" data-filter="all">All</button>
+    <button class="pill" data-filter="array">Arrays</button>
+    <button class="pill" data-filter="list">Linked List</button>
+    <button class="pill" data-filter="tree">Trees</button>
+    <button class="pill" data-filter="graph">Graph</button>
+    <button class="pill" data-filter="todo">Unsolved</button>
+    <button class="pill" data-filter="cheat">⚡ Cheat Sheet</button>
+    <select class="company-filter" id="companyFilter">
+      <option value="">All companies</option>
+    </select>
+    <input type="text" class="search-input" id="searchBox" placeholder="search problem or pattern…" />
+    <button class="reset-btn" id="resetBtn">Reset progress</button>
+  </div>
+
+  <div id="sheet"></div>
+  <div id="cheatSheet" style="display:none"></div>
+
+  <footer>
+    <div class="legend">
+      <span><span class="topic-dot" style="background:var(--array)"></span>Array</span>
+      <span><span class="topic-dot" style="background:var(--list)"></span>Linked List</span>
+      <span><span class="topic-dot" style="background:var(--tree)"></span>Trees</span>
+      <span><span class="topic-dot" style="background:var(--graph)"></span>Graph</span>
+      <span><span class="q-diff easy">Easy</span></span>
+      <span><span class="q-diff med">Med</span></span>
+      <span><span class="q-diff hard">Hard</span></span>
+    </div>
+    <div>LC = LeetCode · GFG = GeeksforGeeks</div>
+  </footer>
+</div>
+
+<script>
+const DATA = [
+  // ============ ARRAYS ============
+  {
+    topic: "array", topicName: "Arrays", color: "var(--array)",
+    patterns: [
+      {
+        name: "Two Pointers",
+        questions: [
+          { t: "Two Sum II — Input Array Is Sorted", d: "med", url: "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/", src: "lc" },
+          { t: "3Sum", d: "med", url: "https://leetcode.com/problems/3sum/", src: "lc" },
+          { t: "Container With Most Water", d: "med", url: "https://leetcode.com/problems/container-with-most-water/", src: "lc" },
+          { t: "Trapping Rain Water", d: "hard", url: "https://leetcode.com/problems/trapping-rain-water/", src: "lc" },
+          { t: "Remove Duplicates from Sorted Array", d: "easy", url: "https://leetcode.com/problems/remove-duplicates-from-sorted-array/", src: "lc" },
+          { t: "Sort Colors (Dutch National Flag)", d: "med", url: "https://leetcode.com/problems/sort-colors/", src: "lc" },
+        ]
+      },
+      {
+        name: "Sliding Window — Fixed",
+        questions: [
+          { t: "Maximum Sum Subarray of Size K", d: "easy", url: "https://www.geeksforgeeks.org/find-maximum-minimum-sum-subarray-size-k/", src: "gfg" },
+          { t: "Maximum Average Subarray I", d: "easy", url: "https://leetcode.com/problems/maximum-average-subarray-i/", src: "lc" },
+          { t: "Number of Sub-arrays of Size K and Avg ≥ Threshold", d: "med", url: "https://leetcode.com/problems/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/", src: "lc" },
+          { t: "Find All Anagrams in a String", d: "med", url: "https://leetcode.com/problems/find-all-anagrams-in-a-string/", src: "lc" },
+          { t: "Permutation in String", d: "med", url: "https://leetcode.com/problems/permutation-in-string/", src: "lc" },
+        ]
+      },
+      {
+        name: "Sliding Window — Variable",
+        questions: [
+          { t: "Longest Substring Without Repeating Characters", d: "med", url: "https://leetcode.com/problems/longest-substring-without-repeating-characters/", src: "lc" },
+          { t: "Longest Repeating Character Replacement", d: "med", url: "https://leetcode.com/problems/longest-repeating-character-replacement/", src: "lc" },
+          { t: "Minimum Window Substring", d: "hard", url: "https://leetcode.com/problems/minimum-window-substring/", src: "lc" },
+          { t: "Subarray Product Less Than K", d: "med", url: "https://leetcode.com/problems/subarray-product-less-than-k/", src: "lc" },
+          { t: "Fruit Into Baskets", d: "med", url: "https://leetcode.com/problems/fruit-into-baskets/", src: "lc" },
+          { t: "Longest Subarray with Sum K", d: "med", url: "https://www.geeksforgeeks.org/longest-sub-array-sum-k/", src: "gfg" },
+        ]
+      },
+      {
+        name: "Prefix Sum",
+        questions: [
+          { t: "Subarray Sum Equals K", d: "med", url: "https://leetcode.com/problems/subarray-sum-equals-k/", src: "lc" },
+          { t: "Range Sum Query — Immutable", d: "easy", url: "https://leetcode.com/problems/range-sum-query-immutable/", src: "lc" },
+          { t: "Contiguous Array", d: "med", url: "https://leetcode.com/problems/contiguous-array/", src: "lc" },
+          { t: "Product of Array Except Self", d: "med", url: "https://leetcode.com/problems/product-of-array-except-self/", src: "lc" },
+          { t: "Range Sum Query 2D — Immutable", d: "med", url: "https://leetcode.com/problems/range-sum-query-2d-immutable/", src: "lc" },
+        ]
+      },
+      {
+        name: "Kadane / Max Subarray",
+        questions: [
+          { t: "Maximum Subarray", d: "med", url: "https://leetcode.com/problems/maximum-subarray/", src: "lc" },
+          { t: "Maximum Product Subarray", d: "med", url: "https://leetcode.com/problems/maximum-product-subarray/", src: "lc" },
+          { t: "Maximum Sum Circular Subarray", d: "med", url: "https://leetcode.com/problems/maximum-sum-circular-subarray/", src: "lc" },
+          { t: "Best Time to Buy and Sell Stock", d: "easy", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/", src: "lc" },
+        ]
+      },
+      {
+        name: "Binary Search on Answer",
+        questions: [
+          { t: "Search in Rotated Sorted Array", d: "med", url: "https://leetcode.com/problems/search-in-rotated-sorted-array/", src: "lc" },
+          { t: "Find Minimum in Rotated Sorted Array", d: "med", url: "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/", src: "lc" },
+          { t: "Koko Eating Bananas", d: "med", url: "https://leetcode.com/problems/koko-eating-bananas/", src: "lc" },
+          { t: "Capacity To Ship Packages Within D Days", d: "med", url: "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/", src: "lc" },
+          { t: "Split Array Largest Sum", d: "hard", url: "https://leetcode.com/problems/split-array-largest-sum/", src: "lc" },
+          { t: "Median of Two Sorted Arrays", d: "hard", url: "https://leetcode.com/problems/median-of-two-sorted-arrays/", src: "lc" },
+          { t: "Find Peak Element", d: "med", url: "https://leetcode.com/problems/find-peak-element/", src: "lc" },
+        ]
+      },
+      {
+        name: "Monotonic Stack",
+        questions: [
+          { t: "Next Greater Element I", d: "easy", url: "https://leetcode.com/problems/next-greater-element-i/", src: "lc" },
+          { t: "Next Greater Element II", d: "med", url: "https://leetcode.com/problems/next-greater-element-ii/", src: "lc" },
+          { t: "Daily Temperatures", d: "med", url: "https://leetcode.com/problems/daily-temperatures/", src: "lc" },
+          { t: "Largest Rectangle in Histogram", d: "hard", url: "https://leetcode.com/problems/largest-rectangle-in-histogram/", src: "lc" },
+          { t: "Sum of Subarray Minimums", d: "med", url: "https://leetcode.com/problems/sum-of-subarray-minimums/", src: "lc" },
+          { t: "Trapping Rain Water (stack approach)", d: "hard", url: "https://leetcode.com/problems/trapping-rain-water/", src: "lc" },
+        ]
+      },
+      {
+        name: "Monotonic Deque (Sliding Max/Min)",
+        questions: [
+          { t: "Sliding Window Maximum", d: "hard", url: "https://leetcode.com/problems/sliding-window-maximum/", src: "lc" },
+          { t: "Shortest Subarray with Sum at Least K", d: "hard", url: "https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/", src: "lc" },
+          { t: "Jump Game VI", d: "med", url: "https://leetcode.com/problems/jump-game-vi/", src: "lc" },
+        ]
+      },
+      {
+        name: "Cyclic Sort / Index Placement",
+        questions: [
+          { t: "Missing Number", d: "easy", url: "https://leetcode.com/problems/missing-number/", src: "lc" },
+          { t: "Find All Numbers Disappeared in an Array", d: "easy", url: "https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/", src: "lc" },
+          { t: "Find the Duplicate Number", d: "med", url: "https://leetcode.com/problems/find-the-duplicate-number/", src: "lc" },
+          { t: "First Missing Positive", d: "hard", url: "https://leetcode.com/problems/first-missing-positive/", src: "lc" },
+          { t: "Set Mismatch", d: "easy", url: "https://leetcode.com/problems/set-mismatch/", src: "lc" },
+        ]
+      },
+      {
+        name: "Interval Merge",
+        questions: [
+          { t: "Merge Intervals", d: "med", url: "https://leetcode.com/problems/merge-intervals/", src: "lc" },
+          { t: "Insert Interval", d: "med", url: "https://leetcode.com/problems/insert-interval/", src: "lc" },
+          { t: "Non-overlapping Intervals", d: "med", url: "https://leetcode.com/problems/non-overlapping-intervals/", src: "lc" },
+          { t: "Meeting Rooms II", d: "med", url: "https://leetcode.com/problems/meeting-rooms-ii/", src: "lc" },
+          { t: "Minimum Number of Arrows to Burst Balloons", d: "med", url: "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/", src: "lc" },
+        ]
+      },
+      {
+        name: "Matrix Patterns",
+        questions: [
+          { t: "Rotate Image", d: "med", url: "https://leetcode.com/problems/rotate-image/", src: "lc" },
+          { t: "Spiral Matrix", d: "med", url: "https://leetcode.com/problems/spiral-matrix/", src: "lc" },
+          { t: "Set Matrix Zeroes", d: "med", url: "https://leetcode.com/problems/set-matrix-zeroes/", src: "lc" },
+          { t: "Search a 2D Matrix", d: "med", url: "https://leetcode.com/problems/search-a-2d-matrix/", src: "lc" },
+          { t: "Search a 2D Matrix II", d: "med", url: "https://leetcode.com/problems/search-a-2d-matrix-ii/", src: "lc" },
+        ]
+      },
+      {
+        name: "Hashing / Frequency",
+        questions: [
+          { t: "Two Sum", d: "easy", url: "https://leetcode.com/problems/two-sum/", src: "lc" },
+          { t: "Group Anagrams", d: "med", url: "https://leetcode.com/problems/group-anagrams/", src: "lc" },
+          { t: "Longest Consecutive Sequence", d: "med", url: "https://leetcode.com/problems/longest-consecutive-sequence/", src: "lc" },
+          { t: "Top K Frequent Elements", d: "med", url: "https://leetcode.com/problems/top-k-frequent-elements/", src: "lc" },
+          { t: "Valid Sudoku", d: "med", url: "https://leetcode.com/problems/valid-sudoku/", src: "lc" },
+        ]
+      },
+      {
+        name: "Greedy on Arrays",
+        questions: [
+          { t: "Jump Game", d: "med", url: "https://leetcode.com/problems/jump-game/", src: "lc" },
+          { t: "Jump Game II", d: "med", url: "https://leetcode.com/problems/jump-game-ii/", src: "lc" },
+          { t: "Gas Station", d: "med", url: "https://leetcode.com/problems/gas-station/", src: "lc" },
+          { t: "Candy", d: "hard", url: "https://leetcode.com/problems/candy/", src: "lc" },
+          { t: "Partition Labels", d: "med", url: "https://leetcode.com/problems/partition-labels/", src: "lc" },
+        ]
+      },
+      {
+        name: "Boyer–Moore Majority Vote",
+        questions: [
+          { t: "Majority Element", d: "easy", url: "https://leetcode.com/problems/majority-element/", src: "lc" },
+          { t: "Majority Element II", d: "med", url: "https://leetcode.com/problems/majority-element-ii/", src: "lc" },
+        ]
+      },
+      {
+        name: "Bit Manipulation in Arrays",
+        questions: [
+          { t: "Single Number", d: "easy", url: "https://leetcode.com/problems/single-number/", src: "lc" },
+          { t: "Single Number II", d: "med", url: "https://leetcode.com/problems/single-number-ii/", src: "lc" },
+          { t: "Single Number III", d: "med", url: "https://leetcode.com/problems/single-number-iii/", src: "lc" },
+          { t: "Maximum XOR of Two Numbers in an Array", d: "med", url: "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/", src: "lc" },
+        ]
+      },
+    ]
+  },
+
+  // ============ LINKED LIST ============
+  {
+    topic: "list", topicName: "Linked Lists", color: "var(--list)",
+    patterns: [
+      {
+        name: "Fast & Slow Pointers (Tortoise & Hare)",
+        questions: [
+          { t: "Linked List Cycle", d: "easy", url: "https://leetcode.com/problems/linked-list-cycle/", src: "lc" },
+          { t: "Linked List Cycle II", d: "med", url: "https://leetcode.com/problems/linked-list-cycle-ii/", src: "lc" },
+          { t: "Middle of the Linked List", d: "easy", url: "https://leetcode.com/problems/middle-of-the-linked-list/", src: "lc" },
+          { t: "Happy Number", d: "easy", url: "https://leetcode.com/problems/happy-number/", src: "lc" },
+          { t: "Palindrome Linked List", d: "easy", url: "https://leetcode.com/problems/palindrome-linked-list/", src: "lc" },
+          { t: "Reorder List", d: "med", url: "https://leetcode.com/problems/reorder-list/", src: "lc" },
+        ]
+      },
+      {
+        name: "In-place Reversal",
+        questions: [
+          { t: "Reverse Linked List", d: "easy", url: "https://leetcode.com/problems/reverse-linked-list/", src: "lc" },
+          { t: "Reverse Linked List II", d: "med", url: "https://leetcode.com/problems/reverse-linked-list-ii/", src: "lc" },
+          { t: "Reverse Nodes in k-Group", d: "hard", url: "https://leetcode.com/problems/reverse-nodes-in-k-group/", src: "lc" },
+          { t: "Swap Nodes in Pairs", d: "med", url: "https://leetcode.com/problems/swap-nodes-in-pairs/", src: "lc" },
+          { t: "Rotate List", d: "med", url: "https://leetcode.com/problems/rotate-list/", src: "lc" },
+        ]
+      },
+      {
+        name: "Merging / Sorting",
+        questions: [
+          { t: "Merge Two Sorted Lists", d: "easy", url: "https://leetcode.com/problems/merge-two-sorted-lists/", src: "lc" },
+          { t: "Merge k Sorted Lists", d: "hard", url: "https://leetcode.com/problems/merge-k-sorted-lists/", src: "lc" },
+          { t: "Sort List", d: "med", url: "https://leetcode.com/problems/sort-list/", src: "lc" },
+          { t: "Insertion Sort List", d: "med", url: "https://leetcode.com/problems/insertion-sort-list/", src: "lc" },
+        ]
+      },
+      {
+        name: "Two-Pointer Gap (Nth from end / Intersection)",
+        questions: [
+          { t: "Remove Nth Node From End of List", d: "med", url: "https://leetcode.com/problems/remove-nth-node-from-end-of-list/", src: "lc" },
+          { t: "Intersection of Two Linked Lists", d: "easy", url: "https://leetcode.com/problems/intersection-of-two-linked-lists/", src: "lc" },
+          { t: "Partition List", d: "med", url: "https://leetcode.com/problems/partition-list/", src: "lc" },
+        ]
+      },
+      {
+        name: "Dummy Node / Pointer Rewiring",
+        questions: [
+          { t: "Remove Duplicates from Sorted List", d: "easy", url: "https://leetcode.com/problems/remove-duplicates-from-sorted-list/", src: "lc" },
+          { t: "Remove Duplicates from Sorted List II", d: "med", url: "https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/", src: "lc" },
+          { t: "Remove Linked List Elements", d: "easy", url: "https://leetcode.com/problems/remove-linked-list-elements/", src: "lc" },
+          { t: "Odd Even Linked List", d: "med", url: "https://leetcode.com/problems/odd-even-linked-list/", src: "lc" },
+        ]
+      },
+      {
+        name: "Arithmetic on Lists",
+        questions: [
+          { t: "Add Two Numbers", d: "med", url: "https://leetcode.com/problems/add-two-numbers/", src: "lc" },
+          { t: "Add Two Numbers II", d: "med", url: "https://leetcode.com/problems/add-two-numbers-ii/", src: "lc" },
+          { t: "Plus One Linked List", d: "med", url: "https://www.geeksforgeeks.org/add-1-number-represented-linked-list/", src: "gfg" },
+          { t: "Multiply Two Linked Lists", d: "med", url: "https://www.geeksforgeeks.org/multiply-two-numbers-represented-linked-lists-returning-product-list/", src: "gfg" },
+        ]
+      },
+      {
+        name: "Copy / Clone with Random Pointer",
+        questions: [
+          { t: "Copy List with Random Pointer", d: "med", url: "https://leetcode.com/problems/copy-list-with-random-pointer/", src: "lc" },
+          { t: "Clone a Linked List with Next and Random Pointer", d: "med", url: "https://www.geeksforgeeks.org/a-linked-list-with-next-and-arbit-pointer/", src: "gfg" },
+        ]
+      },
+      {
+        name: "Circular Linked List / Josephus",
+        questions: [
+          { t: "Find the Winner of the Circular Game", d: "med", url: "https://leetcode.com/problems/find-the-winner-of-the-circular-game/", src: "lc" },
+          { t: "Josephus Problem", d: "med", url: "https://www.geeksforgeeks.org/josephus-problem-set-1-a-on-solution/", src: "gfg" },
+          { t: "Split Linked List in Parts", d: "med", url: "https://leetcode.com/problems/split-linked-list-in-parts/", src: "lc" },
+        ]
+      },
+      {
+        name: "Design with Linked Lists",
+        questions: [
+          { t: "Design Linked List", d: "med", url: "https://leetcode.com/problems/design-linked-list/", src: "lc" },
+          { t: "LRU Cache", d: "med", url: "https://leetcode.com/problems/lru-cache/", src: "lc" },
+          { t: "LFU Cache", d: "hard", url: "https://leetcode.com/problems/lfu-cache/", src: "lc" },
+          { t: "Flatten a Multilevel Doubly Linked List", d: "med", url: "https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/", src: "lc" },
+          { t: "Flatten a Linked List (multi-level)", d: "med", url: "https://www.geeksforgeeks.org/flattening-a-linked-list/", src: "gfg" },
+        ]
+      },
+    ]
+  },
+
+  // ============ TREES ============
+  {
+    topic: "tree", topicName: "Trees", color: "var(--tree)",
+    patterns: [
+      {
+        name: "DFS Traversals (Recursive)",
+        questions: [
+          { t: "Binary Tree Inorder Traversal", d: "easy", url: "https://leetcode.com/problems/binary-tree-inorder-traversal/", src: "lc" },
+          { t: "Binary Tree Preorder Traversal", d: "easy", url: "https://leetcode.com/problems/binary-tree-preorder-traversal/", src: "lc" },
+          { t: "Binary Tree Postorder Traversal", d: "easy", url: "https://leetcode.com/problems/binary-tree-postorder-traversal/", src: "lc" },
+          { t: "N-ary Tree Preorder Traversal", d: "easy", url: "https://leetcode.com/problems/n-ary-tree-preorder-traversal/", src: "lc" },
+          { t: "N-ary Tree Postorder Traversal", d: "easy", url: "https://leetcode.com/problems/n-ary-tree-postorder-traversal/", src: "lc" },
+        ]
+      },
+      {
+        name: "Iterative Traversals (Stack)",
+        questions: [
+          { t: "Binary Tree Inorder — Iterative", d: "easy", url: "https://leetcode.com/problems/binary-tree-inorder-traversal/", src: "lc" },
+          { t: "Binary Search Tree Iterator", d: "med", url: "https://leetcode.com/problems/binary-search-tree-iterator/", src: "lc" },
+          { t: "Iterative Postorder (single stack)", d: "med", url: "https://www.geeksforgeeks.org/iterative-postorder-traversal-using-stack/", src: "gfg" },
+        ]
+      },
+      {
+        name: "Morris Traversal (O(1) space)",
+        questions: [
+          { t: "Inorder Traversal (Morris)", d: "med", url: "https://leetcode.com/problems/binary-tree-inorder-traversal/", src: "lc" },
+          { t: "Recover Binary Search Tree", d: "med", url: "https://leetcode.com/problems/recover-binary-search-tree/", src: "lc" },
+          { t: "Morris Preorder Traversal", d: "med", url: "https://www.geeksforgeeks.org/morris-traversal-for-preorder/", src: "gfg" },
+        ]
+      },
+      {
+        name: "Level Order / BFS",
+        questions: [
+          { t: "Binary Tree Level Order Traversal", d: "med", url: "https://leetcode.com/problems/binary-tree-level-order-traversal/", src: "lc" },
+          { t: "Binary Tree Level Order Traversal II", d: "med", url: "https://leetcode.com/problems/binary-tree-level-order-traversal-ii/", src: "lc" },
+          { t: "Binary Tree Zigzag Level Order Traversal", d: "med", url: "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/", src: "lc" },
+          { t: "Average of Levels in Binary Tree", d: "easy", url: "https://leetcode.com/problems/average-of-levels-in-binary-tree/", src: "lc" },
+          { t: "Find Largest Value in Each Tree Row", d: "med", url: "https://leetcode.com/problems/find-largest-value-in-each-tree-row/", src: "lc" },
+          { t: "Populating Next Right Pointers in Each Node", d: "med", url: "https://leetcode.com/problems/populating-next-right-pointers-in-each-node/", src: "lc" },
+        ]
+      },
+      {
+        name: "Tree Views (Left / Right / Top / Bottom)",
+        questions: [
+          { t: "Binary Tree Right Side View", d: "med", url: "https://leetcode.com/problems/binary-tree-right-side-view/", src: "lc" },
+          { t: "Left View of Binary Tree", d: "easy", url: "https://www.geeksforgeeks.org/print-left-view-binary-tree/", src: "gfg" },
+          { t: "Top View of Binary Tree", d: "med", url: "https://www.geeksforgeeks.org/print-nodes-top-view-binary-tree/", src: "gfg" },
+          { t: "Bottom View of Binary Tree", d: "med", url: "https://www.geeksforgeeks.org/bottom-view-binary-tree/", src: "gfg" },
+          { t: "Vertical Order Traversal of a Binary Tree", d: "hard", url: "https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/", src: "lc" },
+          { t: "Boundary Traversal of Binary Tree", d: "med", url: "https://www.geeksforgeeks.org/boundary-traversal-of-binary-tree/", src: "gfg" },
+        ]
+      },
+      {
+        name: "Tree Properties (Height / Depth / Diameter)",
+        questions: [
+          { t: "Maximum Depth of Binary Tree", d: "easy", url: "https://leetcode.com/problems/maximum-depth-of-binary-tree/", src: "lc" },
+          { t: "Minimum Depth of Binary Tree", d: "easy", url: "https://leetcode.com/problems/minimum-depth-of-binary-tree/", src: "lc" },
+          { t: "Balanced Binary Tree", d: "easy", url: "https://leetcode.com/problems/balanced-binary-tree/", src: "lc" },
+          { t: "Diameter of Binary Tree", d: "easy", url: "https://leetcode.com/problems/diameter-of-binary-tree/", src: "lc" },
+          { t: "Count Complete Tree Nodes", d: "easy", url: "https://leetcode.com/problems/count-complete-tree-nodes/", src: "lc" },
+        ]
+      },
+      {
+        name: "Root-to-Leaf Path Problems",
+        questions: [
+          { t: "Binary Tree Paths", d: "easy", url: "https://leetcode.com/problems/binary-tree-paths/", src: "lc" },
+          { t: "Path Sum", d: "easy", url: "https://leetcode.com/problems/path-sum/", src: "lc" },
+          { t: "Path Sum II", d: "med", url: "https://leetcode.com/problems/path-sum-ii/", src: "lc" },
+          { t: "Sum Root to Leaf Numbers", d: "med", url: "https://leetcode.com/problems/sum-root-to-leaf-numbers/", src: "lc" },
+          { t: "Smallest String Starting From Leaf", d: "med", url: "https://leetcode.com/problems/smallest-string-starting-from-leaf/", src: "lc" },
+        ]
+      },
+      {
+        name: "Tree DP / Any-Path Sum",
+        questions: [
+          { t: "Binary Tree Maximum Path Sum", d: "hard", url: "https://leetcode.com/problems/binary-tree-maximum-path-sum/", src: "lc" },
+          { t: "Path Sum III", d: "med", url: "https://leetcode.com/problems/path-sum-iii/", src: "lc" },
+          { t: "Longest Univalue Path", d: "med", url: "https://leetcode.com/problems/longest-univalue-path/", src: "lc" },
+          { t: "House Robber III", d: "med", url: "https://leetcode.com/problems/house-robber-iii/", src: "lc" },
+          { t: "Binary Tree Cameras", d: "hard", url: "https://leetcode.com/problems/binary-tree-cameras/", src: "lc" },
+        ]
+      },
+      {
+        name: "Lowest Common Ancestor (LCA)",
+        questions: [
+          { t: "LCA of a Binary Tree", d: "med", url: "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/", src: "lc" },
+          { t: "LCA of a Binary Search Tree", d: "med", url: "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/", src: "lc" },
+          { t: "LCA of Deepest Leaves", d: "med", url: "https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/", src: "lc" },
+          { t: "Kth Ancestor of a Tree Node", d: "hard", url: "https://leetcode.com/problems/kth-ancestor-of-a-tree-node/", src: "lc" },
+        ]
+      },
+      {
+        name: "Symmetry / Same Tree / Subtree",
+        questions: [
+          { t: "Same Tree", d: "easy", url: "https://leetcode.com/problems/same-tree/", src: "lc" },
+          { t: "Symmetric Tree", d: "easy", url: "https://leetcode.com/problems/symmetric-tree/", src: "lc" },
+          { t: "Subtree of Another Tree", d: "easy", url: "https://leetcode.com/problems/subtree-of-another-tree/", src: "lc" },
+          { t: "Invert Binary Tree", d: "easy", url: "https://leetcode.com/problems/invert-binary-tree/", src: "lc" },
+          { t: "Merge Two Binary Trees", d: "easy", url: "https://leetcode.com/problems/merge-two-binary-trees/", src: "lc" },
+        ]
+      },
+      {
+        name: "Construct Tree from Traversals",
+        questions: [
+          { t: "Construct Binary Tree from Preorder and Inorder Traversal", d: "med", url: "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/", src: "lc" },
+          { t: "Construct Binary Tree from Inorder and Postorder Traversal", d: "med", url: "https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/", src: "lc" },
+          { t: "Construct Binary Tree from Preorder and Postorder Traversal", d: "med", url: "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/", src: "lc" },
+          { t: "Convert Sorted Array to BST", d: "easy", url: "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/", src: "lc" },
+          { t: "Convert Sorted List to BST", d: "med", url: "https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/", src: "lc" },
+        ]
+      },
+      {
+        name: "BST — Search / Insert / Delete / Validate",
+        questions: [
+          { t: "Validate Binary Search Tree", d: "med", url: "https://leetcode.com/problems/validate-binary-search-tree/", src: "lc" },
+          { t: "Search in a Binary Search Tree", d: "easy", url: "https://leetcode.com/problems/search-in-a-binary-search-tree/", src: "lc" },
+          { t: "Insert into a Binary Search Tree", d: "med", url: "https://leetcode.com/problems/insert-into-a-binary-search-tree/", src: "lc" },
+          { t: "Delete Node in a BST", d: "med", url: "https://leetcode.com/problems/delete-node-in-a-bst/", src: "lc" },
+          { t: "Kth Smallest Element in a BST", d: "med", url: "https://leetcode.com/problems/kth-smallest-element-in-a-bst/", src: "lc" },
+          { t: "Recover Binary Search Tree", d: "med", url: "https://leetcode.com/problems/recover-binary-search-tree/", src: "lc" },
+          { t: "Range Sum of BST", d: "easy", url: "https://leetcode.com/problems/range-sum-of-bst/", src: "lc" },
+          { t: "Inorder Successor in BST", d: "med", url: "https://leetcode.com/problems/inorder-successor-in-bst/", src: "lc" },
+        ]
+      },
+      {
+        name: "Tree Modification / Flatten",
+        questions: [
+          { t: "Flatten Binary Tree to Linked List", d: "med", url: "https://leetcode.com/problems/flatten-binary-tree-to-linked-list/", src: "lc" },
+          { t: "Convert BST to Greater Tree", d: "med", url: "https://leetcode.com/problems/convert-bst-to-greater-tree/", src: "lc" },
+          { t: "Binary Tree to DLL (in-order)", d: "med", url: "https://www.geeksforgeeks.org/convert-given-binary-tree-doubly-linked-list-set-3/", src: "gfg" },
+          { t: "Increasing Order Search Tree", d: "easy", url: "https://leetcode.com/problems/increasing-order-search-tree/", src: "lc" },
+        ]
+      },
+      {
+        name: "Serialize / Deserialize",
+        questions: [
+          { t: "Serialize and Deserialize Binary Tree", d: "hard", url: "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/", src: "lc" },
+          { t: "Serialize and Deserialize BST", d: "med", url: "https://leetcode.com/problems/serialize-and-deserialize-bst/", src: "lc" },
+          { t: "Serialize and Deserialize N-ary Tree", d: "hard", url: "https://leetcode.com/problems/serialize-and-deserialize-n-ary-tree/", src: "lc" },
+        ]
+      },
+      {
+        name: "Tree as Graph / BFS from Node",
+        questions: [
+          { t: "All Nodes Distance K in Binary Tree", d: "med", url: "https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/", src: "lc" },
+          { t: "Amount of Time for Binary Tree to Be Infected", d: "med", url: "https://leetcode.com/problems/amount-of-time-for-binary-tree-to-be-infected/", src: "lc" },
+          { t: "Closest Leaf in a Binary Tree", d: "med", url: "https://leetcode.com/problems/closest-leaf-in-a-binary-tree/", src: "lc" },
+        ]
+      },
+      {
+        name: "Trie (Prefix Tree)",
+        questions: [
+          { t: "Implement Trie (Prefix Tree)", d: "med", url: "https://leetcode.com/problems/implement-trie-prefix-tree/", src: "lc" },
+          { t: "Design Add and Search Words Data Structure", d: "med", url: "https://leetcode.com/problems/design-add-and-search-words-data-structure/", src: "lc" },
+          { t: "Word Search II", d: "hard", url: "https://leetcode.com/problems/word-search-ii/", src: "lc" },
+          { t: "Longest Word in Dictionary", d: "med", url: "https://leetcode.com/problems/longest-word-in-dictionary/", src: "lc" },
+          { t: "Replace Words", d: "med", url: "https://leetcode.com/problems/replace-words/", src: "lc" },
+        ]
+      },
+      {
+        name: "Segment Tree / BIT (Fenwick)",
+        questions: [
+          { t: "Range Sum Query — Mutable", d: "med", url: "https://leetcode.com/problems/range-sum-query-mutable/", src: "lc" },
+          { t: "Count of Smaller Numbers After Self", d: "hard", url: "https://leetcode.com/problems/count-of-smaller-numbers-after-self/", src: "lc" },
+          { t: "Reverse Pairs", d: "hard", url: "https://leetcode.com/problems/reverse-pairs/", src: "lc" },
+          { t: "Falling Squares", d: "hard", url: "https://leetcode.com/problems/falling-squares/", src: "lc" },
+        ]
+      },
+    ]
+  },
+
+  // ============ GRAPHS ============
+  {
+    topic: "graph", topicName: "Graphs", color: "var(--graph)",
+    patterns: [
+      {
+        name: "BFS — Grid / Multi-source",
+        questions: [
+          { t: "Number of Islands", d: "med", url: "https://leetcode.com/problems/number-of-islands/", src: "lc" },
+          { t: "Rotting Oranges", d: "med", url: "https://leetcode.com/problems/rotting-oranges/", src: "lc" },
+          { t: "01 Matrix", d: "med", url: "https://leetcode.com/problems/01-matrix/", src: "lc" },
+          { t: "Walls and Gates", d: "med", url: "https://leetcode.com/problems/walls-and-gates/", src: "lc" },
+          { t: "Shortest Path in Binary Matrix", d: "med", url: "https://leetcode.com/problems/shortest-path-in-binary-matrix/", src: "lc" },
+          { t: "Word Ladder", d: "hard", url: "https://leetcode.com/problems/word-ladder/", src: "lc" },
+        ]
+      },
+      {
+        name: "DFS — Grid / Connected Components",
+        questions: [
+          { t: "Max Area of Island", d: "med", url: "https://leetcode.com/problems/max-area-of-island/", src: "lc" },
+          { t: "Surrounded Regions", d: "med", url: "https://leetcode.com/problems/surrounded-regions/", src: "lc" },
+          { t: "Pacific Atlantic Water Flow", d: "med", url: "https://leetcode.com/problems/pacific-atlantic-water-flow/", src: "lc" },
+          { t: "Number of Provinces", d: "med", url: "https://leetcode.com/problems/number-of-provinces/", src: "lc" },
+          { t: "Flood Fill", d: "easy", url: "https://leetcode.com/problems/flood-fill/", src: "lc" },
+          { t: "Number of Enclaves", d: "med", url: "https://leetcode.com/problems/number-of-enclaves/", src: "lc" },
+        ]
+      },
+      {
+        name: "Cycle Detection — Directed",
+        questions: [
+          { t: "Course Schedule", d: "med", url: "https://leetcode.com/problems/course-schedule/", src: "lc" },
+          { t: "Find Eventual Safe States", d: "med", url: "https://leetcode.com/problems/find-eventual-safe-states/", src: "lc" },
+          { t: "Detect Cycle in a Directed Graph", d: "med", url: "https://www.geeksforgeeks.org/detect-cycle-in-a-graph/", src: "gfg" },
+        ]
+      },
+      {
+        name: "Cycle Detection — Undirected",
+        questions: [
+          { t: "Graph Valid Tree", d: "med", url: "https://leetcode.com/problems/graph-valid-tree/", src: "lc" },
+          { t: "Redundant Connection", d: "med", url: "https://leetcode.com/problems/redundant-connection/", src: "lc" },
+          { t: "Detect Cycle in an Undirected Graph", d: "med", url: "https://www.geeksforgeeks.org/detect-cycle-undirected-graph/", src: "gfg" },
+        ]
+      },
+      {
+        name: "Topological Sort (Kahn's / DFS)",
+        questions: [
+          { t: "Course Schedule II", d: "med", url: "https://leetcode.com/problems/course-schedule-ii/", src: "lc" },
+          { t: "Alien Dictionary", d: "hard", url: "https://leetcode.com/problems/alien-dictionary/", src: "lc" },
+          { t: "Parallel Courses", d: "med", url: "https://leetcode.com/problems/parallel-courses/", src: "lc" },
+          { t: "Minimum Height Trees", d: "med", url: "https://leetcode.com/problems/minimum-height-trees/", src: "lc" },
+          { t: "Sort Items by Groups Respecting Dependencies", d: "hard", url: "https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/", src: "lc" },
+        ]
+      },
+      {
+        name: "Shortest Path — Dijkstra",
+        questions: [
+          { t: "Network Delay Time", d: "med", url: "https://leetcode.com/problems/network-delay-time/", src: "lc" },
+          { t: "Path With Minimum Effort", d: "med", url: "https://leetcode.com/problems/path-with-minimum-effort/", src: "lc" },
+          { t: "Swim in Rising Water", d: "hard", url: "https://leetcode.com/problems/swim-in-rising-water/", src: "lc" },
+          { t: "Cheapest Flights Within K Stops", d: "med", url: "https://leetcode.com/problems/cheapest-flights-within-k-stops/", src: "lc" },
+          { t: "Path with Maximum Probability", d: "med", url: "https://leetcode.com/problems/path-with-maximum-probability/", src: "lc" },
+        ]
+      },
+      {
+        name: "Shortest Path — Bellman–Ford / Floyd–Warshall",
+        questions: [
+          { t: "Cheapest Flights Within K Stops (BF)", d: "med", url: "https://leetcode.com/problems/cheapest-flights-within-k-stops/", src: "lc" },
+          { t: "Find the City With the Smallest Number of Neighbors at a Threshold Distance", d: "med", url: "https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/", src: "lc" },
+          { t: "Distance from the Source (Bellman-Ford)", d: "med", url: "https://www.geeksforgeeks.org/bellman-ford-algorithm-dp-23/", src: "gfg" },
+        ]
+      },
+      {
+        name: "Shortest Path — 0/1 BFS",
+        questions: [
+          { t: "Minimum Cost to Make Path", d: "hard", url: "https://leetcode.com/problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid/", src: "lc" },
+          { t: "Shortest Path in a Grid with Obstacles Elimination", d: "hard", url: "https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/", src: "lc" },
+        ]
+      },
+      {
+        name: "Minimum Spanning Tree (Prim / Kruskal)",
+        questions: [
+          { t: "Min Cost to Connect All Points", d: "med", url: "https://leetcode.com/problems/min-cost-to-connect-all-points/", src: "lc" },
+          { t: "Connecting Cities With Minimum Cost", d: "med", url: "https://leetcode.com/problems/connecting-cities-with-minimum-cost/", src: "lc" },
+          { t: "Optimize Water Distribution in a Village", d: "hard", url: "https://leetcode.com/problems/optimize-water-distribution-in-a-village/", src: "lc" },
+          { t: "Minimum Spanning Tree (Kruskal's)", d: "med", url: "https://www.geeksforgeeks.org/kruskals-minimum-spanning-tree-algorithm-greedy-algo-2/", src: "gfg" },
+        ]
+      },
+      {
+        name: "Union-Find (DSU)",
+        questions: [
+          { t: "Number of Connected Components in an Undirected Graph", d: "med", url: "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/", src: "lc" },
+          { t: "Accounts Merge", d: "med", url: "https://leetcode.com/problems/accounts-merge/", src: "lc" },
+          { t: "Most Stones Removed with Same Row or Column", d: "med", url: "https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/", src: "lc" },
+          { t: "Number of Operations to Make Network Connected", d: "med", url: "https://leetcode.com/problems/number-of-operations-to-make-network-connected/", src: "lc" },
+          { t: "Satisfiability of Equality Equations", d: "med", url: "https://leetcode.com/problems/satisfiability-of-equality-equations/", src: "lc" },
+          { t: "Swim in Rising Water (DSU)", d: "hard", url: "https://leetcode.com/problems/swim-in-rising-water/", src: "lc" },
+        ]
+      },
+      {
+        name: "Bipartite Check / Graph Coloring",
+        questions: [
+          { t: "Is Graph Bipartite?", d: "med", url: "https://leetcode.com/problems/is-graph-bipartite/", src: "lc" },
+          { t: "Possible Bipartition", d: "med", url: "https://leetcode.com/problems/possible-bipartition/", src: "lc" },
+        ]
+      },
+      {
+        name: "Bridges & Articulation Points (Tarjan)",
+        questions: [
+          { t: "Critical Connections in a Network", d: "hard", url: "https://leetcode.com/problems/critical-connections-in-a-network/", src: "lc" },
+          { t: "Articulation Points (Cut Vertices)", d: "hard", url: "https://www.geeksforgeeks.org/articulation-points-or-cut-vertices-in-a-graph/", src: "gfg" },
+        ]
+      },
+      {
+        name: "Strongly Connected Components",
+        questions: [
+          { t: "Strongly Connected Component (Kosaraju)", d: "hard", url: "https://www.geeksforgeeks.org/strongly-connected-components/", src: "gfg" },
+          { t: "Tarjan's SCC Algorithm", d: "hard", url: "https://www.geeksforgeeks.org/tarjan-algorithm-find-strongly-connected-components/", src: "gfg" },
+        ]
+      },
+      {
+        name: "Eulerian Path / Circuit",
+        questions: [
+          { t: "Reconstruct Itinerary", d: "hard", url: "https://leetcode.com/problems/reconstruct-itinerary/", src: "lc" },
+          { t: "Cracking the Safe", d: "hard", url: "https://leetcode.com/problems/cracking-the-safe/", src: "lc" },
+        ]
+      },
+      {
+        name: "Clone / Build Graph",
+        questions: [
+          { t: "Clone Graph", d: "med", url: "https://leetcode.com/problems/clone-graph/", src: "lc" },
+          { t: "Evaluate Division", d: "med", url: "https://leetcode.com/problems/evaluate-division/", src: "lc" },
+        ]
+      },
+      {
+        name: "DP on Graphs / DAG",
+        questions: [
+          { t: "Longest Increasing Path in a Matrix", d: "hard", url: "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/", src: "lc" },
+          { t: "Number of Ways to Arrive at Destination", d: "med", url: "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/", src: "lc" },
+          { t: "Largest Color Value in a Directed Graph", d: "hard", url: "https://leetcode.com/problems/largest-color-value-in-a-directed-graph/", src: "lc" },
+        ]
+      },
+    ]
+  },
+];
+
+// =========== company tags ===========
+// Based on commonly reported sources (LeetCode company tags, Glassdoor, interview reports).
+// Approximate — treat as guidance, not authoritative.
+const FAANG = new Set(["Google","Meta","Amazon","Apple","Microsoft","Netflix"]);
+const INDIAN = new Set(["Flipkart","Paytm","Zomato","Swiggy","Razorpay","Ola","MakeMyTrip","Walmart","PhonePe"]);
+
+const TAGS = {
+  // === Arrays ===
+  "https://leetcode.com/problems/two-sum/": ["Amazon","Google","Apple","Microsoft","Meta","Adobe","Bloomberg","Flipkart"],
+  "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/": ["Amazon","Apple","Google","Microsoft"],
+  "https://leetcode.com/problems/3sum/": ["Amazon","Meta","Microsoft","Google","Adobe","Bloomberg"],
+  "https://leetcode.com/problems/container-with-most-water/": ["Amazon","Google","Bloomberg","Adobe","Apple","Flipkart"],
+  "https://leetcode.com/problems/trapping-rain-water/": ["Amazon","Google","Meta","Bloomberg","Microsoft","Adobe","Goldman Sachs","Walmart"],
+  "https://leetcode.com/problems/remove-duplicates-from-sorted-array/": ["Amazon","Microsoft","Bloomberg","Adobe"],
+  "https://leetcode.com/problems/sort-colors/": ["Amazon","Microsoft","Meta","Apple","Adobe"],
+  "https://leetcode.com/problems/maximum-average-subarray-i/": ["Microsoft","Amazon"],
+  "https://leetcode.com/problems/find-all-anagrams-in-a-string/": ["Amazon","Microsoft","Adobe","Bloomberg"],
+  "https://leetcode.com/problems/permutation-in-string/": ["Microsoft","Adobe","Amazon"],
+  "https://leetcode.com/problems/longest-substring-without-repeating-characters/": ["Amazon","Bloomberg","Google","Adobe","Apple","Microsoft","Meta","Flipkart"],
+  "https://leetcode.com/problems/longest-repeating-character-replacement/": ["Google","Microsoft"],
+  "https://leetcode.com/problems/minimum-window-substring/": ["Amazon","Google","Meta","LinkedIn","Bloomberg","Microsoft"],
+  "https://leetcode.com/problems/subarray-product-less-than-k/": ["Amazon","Goldman Sachs"],
+  "https://leetcode.com/problems/fruit-into-baskets/": ["Google","Amazon"],
+  "https://leetcode.com/problems/subarray-sum-equals-k/": ["Amazon","Google","Meta","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/range-sum-query-immutable/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/contiguous-array/": ["Meta","Amazon"],
+  "https://leetcode.com/problems/product-of-array-except-self/": ["Amazon","Meta","Microsoft","Apple","Bloomberg","LinkedIn","Adobe"],
+  "https://leetcode.com/problems/range-sum-query-2d-immutable/": ["Amazon","Google"],
+  "https://leetcode.com/problems/maximum-subarray/": ["Amazon","Microsoft","Bloomberg","LinkedIn","Apple","Adobe","Goldman Sachs"],
+  "https://leetcode.com/problems/maximum-product-subarray/": ["Amazon","LinkedIn","Microsoft"],
+  "https://leetcode.com/problems/maximum-sum-circular-subarray/": ["Amazon","Google"],
+  "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/": ["Amazon","Meta","Bloomberg","Microsoft","Adobe","Goldman Sachs","Flipkart"],
+  "https://leetcode.com/problems/search-in-rotated-sorted-array/": ["Amazon","Microsoft","Apple","Bloomberg","LinkedIn","Adobe","Meta"],
+  "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/koko-eating-bananas/": ["Google","Amazon"],
+  "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/": ["Amazon","Google"],
+  "https://leetcode.com/problems/split-array-largest-sum/": ["Google","Amazon"],
+  "https://leetcode.com/problems/median-of-two-sorted-arrays/": ["Amazon","Google","Microsoft","Apple","Adobe","Goldman Sachs","Meta"],
+  "https://leetcode.com/problems/find-peak-element/": ["Microsoft","Google","Bloomberg","Amazon"],
+  "https://leetcode.com/problems/next-greater-element-i/": ["Amazon","Bloomberg"],
+  "https://leetcode.com/problems/next-greater-element-ii/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/daily-temperatures/": ["Amazon","Google","Bloomberg"],
+  "https://leetcode.com/problems/largest-rectangle-in-histogram/": ["Amazon","Microsoft","Google","Meta"],
+  "https://leetcode.com/problems/sum-of-subarray-minimums/": ["Amazon","Google"],
+  "https://leetcode.com/problems/sliding-window-maximum/": ["Amazon","Google","Meta","Bloomberg","Microsoft"],
+  "https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/": ["Google","Amazon"],
+  "https://leetcode.com/problems/jump-game-vi/": ["Google","Amazon"],
+  "https://leetcode.com/problems/missing-number/": ["Microsoft","Amazon","Bloomberg","Adobe"],
+  "https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/": ["Amazon","Google"],
+  "https://leetcode.com/problems/find-the-duplicate-number/": ["Amazon","Google","Microsoft","Adobe"],
+  "https://leetcode.com/problems/first-missing-positive/": ["Amazon","Microsoft","Google","Meta","Bloomberg","Adobe"],
+  "https://leetcode.com/problems/set-mismatch/": ["Amazon"],
+  "https://leetcode.com/problems/merge-intervals/": ["Amazon","Meta","Google","Microsoft","Bloomberg","Adobe","Apple","LinkedIn"],
+  "https://leetcode.com/problems/insert-interval/": ["Amazon","Meta","Google","Microsoft","LinkedIn"],
+  "https://leetcode.com/problems/non-overlapping-intervals/": ["Amazon","Google"],
+  "https://leetcode.com/problems/meeting-rooms-ii/": ["Amazon","Google","Meta","Microsoft","Apple","Bloomberg","Goldman Sachs"],
+  "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/rotate-image/": ["Amazon","Microsoft","Apple","Bloomberg","Adobe","Meta"],
+  "https://leetcode.com/problems/spiral-matrix/": ["Amazon","Microsoft","Apple","Bloomberg","Google","Adobe"],
+  "https://leetcode.com/problems/set-matrix-zeroes/": ["Amazon","Microsoft","Meta","Bloomberg","Adobe","Oracle"],
+  "https://leetcode.com/problems/search-a-2d-matrix/": ["Amazon","Microsoft","Bloomberg","Adobe","Apple"],
+  "https://leetcode.com/problems/search-a-2d-matrix-ii/": ["Amazon","Microsoft","Bloomberg","Google"],
+  "https://leetcode.com/problems/group-anagrams/": ["Amazon","Microsoft","Meta","Bloomberg","Adobe","Apple","Goldman Sachs"],
+  "https://leetcode.com/problems/longest-consecutive-sequence/": ["Amazon","Google","Microsoft","Bloomberg","Adobe"],
+  "https://leetcode.com/problems/top-k-frequent-elements/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe","Goldman Sachs"],
+  "https://leetcode.com/problems/valid-sudoku/": ["Amazon","Microsoft","Apple","Bloomberg","Google","Uber"],
+  "https://leetcode.com/problems/jump-game/": ["Amazon","Microsoft","Apple","Bloomberg","Meta"],
+  "https://leetcode.com/problems/jump-game-ii/": ["Amazon","Microsoft","Google"],
+  "https://leetcode.com/problems/gas-station/": ["Amazon","Microsoft","Bloomberg","Goldman Sachs"],
+  "https://leetcode.com/problems/candy/": ["Amazon","Microsoft","Google"],
+  "https://leetcode.com/problems/partition-labels/": ["Amazon","Meta","Microsoft"],
+  "https://leetcode.com/problems/majority-element/": ["Amazon","Microsoft","Bloomberg","Adobe","Apple"],
+  "https://leetcode.com/problems/majority-element-ii/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/single-number/": ["Amazon","Microsoft","Bloomberg","Adobe","Apple"],
+  "https://leetcode.com/problems/single-number-ii/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/single-number-iii/": ["Amazon"],
+  "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/": ["Google","Amazon"],
+
+  // === Linked List ===
+  "https://leetcode.com/problems/linked-list-cycle/": ["Amazon","Microsoft","Bloomberg","Adobe","Apple","Meta"],
+  "https://leetcode.com/problems/linked-list-cycle-ii/": ["Amazon","Microsoft","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/middle-of-the-linked-list/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/happy-number/": ["Amazon","Apple","JPMorgan"],
+  "https://leetcode.com/problems/palindrome-linked-list/": ["Amazon","Microsoft","Bloomberg","Meta","Adobe"],
+  "https://leetcode.com/problems/reorder-list/": ["Amazon","Microsoft","Meta","Bloomberg"],
+  "https://leetcode.com/problems/reverse-linked-list/": ["Amazon","Microsoft","Apple","Bloomberg","Meta","Adobe","Google","Goldman Sachs"],
+  "https://leetcode.com/problems/reverse-linked-list-ii/": ["Amazon","Microsoft","Bloomberg","Meta"],
+  "https://leetcode.com/problems/reverse-nodes-in-k-group/": ["Amazon","Microsoft","Meta","Bloomberg","Adobe","Flipkart"],
+  "https://leetcode.com/problems/swap-nodes-in-pairs/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/rotate-list/": ["Amazon","Microsoft","LinkedIn","Bloomberg"],
+  "https://leetcode.com/problems/merge-two-sorted-lists/": ["Amazon","Microsoft","Apple","Bloomberg","Adobe","LinkedIn"],
+  "https://leetcode.com/problems/merge-k-sorted-lists/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/sort-list/": ["Amazon","Microsoft","Adobe","Apple"],
+  "https://leetcode.com/problems/insertion-sort-list/": ["Microsoft","Amazon"],
+  "https://leetcode.com/problems/remove-nth-node-from-end-of-list/": ["Amazon","Microsoft","Bloomberg","Adobe","Apple","Meta"],
+  "https://leetcode.com/problems/intersection-of-two-linked-lists/": ["Amazon","Microsoft","Bloomberg","Apple","Adobe","Meta"],
+  "https://leetcode.com/problems/partition-list/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/remove-duplicates-from-sorted-list/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/remove-linked-list-elements/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/odd-even-linked-list/": ["Amazon","Microsoft","Bloomberg","Meta","eBay"],
+  "https://leetcode.com/problems/add-two-numbers/": ["Amazon","Microsoft","Bloomberg","Adobe","Apple","Meta","Google"],
+  "https://leetcode.com/problems/add-two-numbers-ii/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/copy-list-with-random-pointer/": ["Amazon","Microsoft","Meta","Bloomberg","Adobe","Apple"],
+  "https://leetcode.com/problems/find-the-winner-of-the-circular-game/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/split-linked-list-in-parts/": ["Amazon","Google"],
+  "https://leetcode.com/problems/design-linked-list/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/lru-cache/": ["Amazon","Microsoft","Meta","Google","Bloomberg","Apple","Oracle","Goldman Sachs","Adobe","Flipkart"],
+  "https://leetcode.com/problems/lfu-cache/": ["Amazon","Google","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/": ["Amazon","Microsoft","Meta","Bloomberg"],
+
+  // === Trees ===
+  "https://leetcode.com/problems/binary-tree-inorder-traversal/": ["Amazon","Microsoft","Bloomberg","Adobe","Apple","Meta"],
+  "https://leetcode.com/problems/binary-tree-preorder-traversal/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/binary-tree-postorder-traversal/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/n-ary-tree-preorder-traversal/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/n-ary-tree-postorder-traversal/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/binary-search-tree-iterator/": ["Amazon","Microsoft","Meta","Bloomberg"],
+  "https://leetcode.com/problems/recover-binary-search-tree/": ["Amazon","Microsoft","Meta","Adobe"],
+  "https://leetcode.com/problems/binary-tree-level-order-traversal/": ["Amazon","Microsoft","Bloomberg","Apple","Adobe","Meta","LinkedIn"],
+  "https://leetcode.com/problems/binary-tree-level-order-traversal-ii/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/": ["Amazon","Microsoft","Meta","LinkedIn","Adobe","Bloomberg"],
+  "https://leetcode.com/problems/average-of-levels-in-binary-tree/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/find-largest-value-in-each-tree-row/": ["Microsoft","Amazon"],
+  "https://leetcode.com/problems/populating-next-right-pointers-in-each-node/": ["Amazon","Microsoft","Meta","Bloomberg","Adobe"],
+  "https://leetcode.com/problems/binary-tree-right-side-view/": ["Amazon","Microsoft","Meta","ByteDance","Bloomberg"],
+  "https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/": ["Amazon","Microsoft","Meta","Bloomberg","Flipkart"],
+  "https://leetcode.com/problems/maximum-depth-of-binary-tree/": ["Amazon","Microsoft","Apple","Bloomberg","Adobe","Meta","LinkedIn"],
+  "https://leetcode.com/problems/minimum-depth-of-binary-tree/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/balanced-binary-tree/": ["Amazon","Microsoft","Bloomberg","Adobe","Apple"],
+  "https://leetcode.com/problems/diameter-of-binary-tree/": ["Amazon","Microsoft","Meta","Google","Bloomberg","Adobe","Apple"],
+  "https://leetcode.com/problems/count-complete-tree-nodes/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/binary-tree-paths/": ["Amazon","Microsoft","Apple","Adobe","Bloomberg"],
+  "https://leetcode.com/problems/path-sum/": ["Amazon","Microsoft","Bloomberg","Apple"],
+  "https://leetcode.com/problems/path-sum-ii/": ["Amazon","Microsoft","Bloomberg","Meta"],
+  "https://leetcode.com/problems/sum-root-to-leaf-numbers/": ["Amazon","Microsoft","Meta"],
+  "https://leetcode.com/problems/smallest-string-starting-from-leaf/": ["Amazon"],
+  "https://leetcode.com/problems/binary-tree-maximum-path-sum/": ["Amazon","Microsoft","Meta","Bloomberg","Apple","Adobe","Google","ByteDance"],
+  "https://leetcode.com/problems/path-sum-iii/": ["Amazon","Microsoft","Meta","Google"],
+  "https://leetcode.com/problems/longest-univalue-path/": ["Google","Amazon"],
+  "https://leetcode.com/problems/house-robber-iii/": ["Amazon","Microsoft","Google"],
+  "https://leetcode.com/problems/binary-tree-cameras/": ["Google","Amazon"],
+  "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/": ["Amazon","Microsoft","Meta","LinkedIn","Bloomberg","Apple","Adobe","Google"],
+  "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/": ["Amazon","Microsoft","Meta","LinkedIn","Bloomberg","Adobe"],
+  "https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/": ["Google","Amazon"],
+  "https://leetcode.com/problems/kth-ancestor-of-a-tree-node/": ["Google","Amazon"],
+  "https://leetcode.com/problems/same-tree/": ["Amazon","Microsoft","Apple","Bloomberg"],
+  "https://leetcode.com/problems/symmetric-tree/": ["Amazon","Microsoft","Apple","Bloomberg","Adobe","LinkedIn"],
+  "https://leetcode.com/problems/subtree-of-another-tree/": ["Amazon","Microsoft","Bloomberg","Meta","ByteDance"],
+  "https://leetcode.com/problems/invert-binary-tree/": ["Amazon","Microsoft","Apple","Bloomberg","Adobe","Google"],
+  "https://leetcode.com/problems/merge-two-binary-trees/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/": ["Amazon","Microsoft","Meta","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/": ["Amazon","Microsoft","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/": ["Amazon","Microsoft","Meta"],
+  "https://leetcode.com/problems/validate-binary-search-tree/": ["Amazon","Microsoft","Meta","Bloomberg","Apple","Google","Adobe","LinkedIn"],
+  "https://leetcode.com/problems/search-in-a-binary-search-tree/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/insert-into-a-binary-search-tree/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/delete-node-in-a-bst/": ["Amazon","Microsoft","Bloomberg","Adobe"],
+  "https://leetcode.com/problems/kth-smallest-element-in-a-bst/": ["Amazon","Microsoft","Bloomberg","Apple","Adobe","Meta"],
+  "https://leetcode.com/problems/range-sum-of-bst/": ["Meta","Amazon"],
+  "https://leetcode.com/problems/inorder-successor-in-bst/": ["Amazon","Microsoft","Meta","Bloomberg"],
+  "https://leetcode.com/problems/flatten-binary-tree-to-linked-list/": ["Amazon","Microsoft","Meta","Bloomberg","Adobe"],
+  "https://leetcode.com/problems/convert-bst-to-greater-tree/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/increasing-order-search-tree/": ["Amazon"],
+  "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/": ["Amazon","Microsoft","Meta","Google","LinkedIn","Apple","Adobe","Bloomberg","Uber"],
+  "https://leetcode.com/problems/serialize-and-deserialize-bst/": ["Amazon","Microsoft","Meta","LinkedIn"],
+  "https://leetcode.com/problems/serialize-and-deserialize-n-ary-tree/": ["LinkedIn","Amazon"],
+  "https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/": ["Amazon","Microsoft","Meta","Google"],
+  "https://leetcode.com/problems/amount-of-time-for-binary-tree-to-be-infected/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/closest-leaf-in-a-binary-tree/": ["Amazon","Google"],
+  "https://leetcode.com/problems/implement-trie-prefix-tree/": ["Amazon","Microsoft","Meta","Google","Bloomberg","Apple","Adobe","Goldman Sachs"],
+  "https://leetcode.com/problems/design-add-and-search-words-data-structure/": ["Amazon","Microsoft","Meta","Google"],
+  "https://leetcode.com/problems/word-search-ii/": ["Amazon","Microsoft","Meta","Google","Apple","Bloomberg"],
+  "https://leetcode.com/problems/longest-word-in-dictionary/": ["Amazon","Google"],
+  "https://leetcode.com/problems/replace-words/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/range-sum-query-mutable/": ["Amazon","Google"],
+  "https://leetcode.com/problems/count-of-smaller-numbers-after-self/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/reverse-pairs/": ["Amazon","Google"],
+  "https://leetcode.com/problems/falling-squares/": ["Google","Amazon"],
+
+  // === Graphs ===
+  "https://leetcode.com/problems/number-of-islands/": ["Amazon","Google","Meta","Microsoft","Bloomberg","Apple","Adobe","Goldman Sachs","Flipkart"],
+  "https://leetcode.com/problems/rotting-oranges/": ["Amazon","Microsoft","Google","Meta","Apple","Adobe","Flipkart"],
+  "https://leetcode.com/problems/01-matrix/": ["Amazon","Google","Microsoft","Meta"],
+  "https://leetcode.com/problems/walls-and-gates/": ["Amazon","Meta","Google","Microsoft"],
+  "https://leetcode.com/problems/shortest-path-in-binary-matrix/": ["Amazon","Microsoft","Google"],
+  "https://leetcode.com/problems/word-ladder/": ["Amazon","Google","Meta","Microsoft","LinkedIn","Bloomberg"],
+  "https://leetcode.com/problems/max-area-of-island/": ["Amazon","Microsoft","Meta","Google"],
+  "https://leetcode.com/problems/surrounded-regions/": ["Amazon","Microsoft","Bloomberg","Google"],
+  "https://leetcode.com/problems/pacific-atlantic-water-flow/": ["Amazon","Google","Meta"],
+  "https://leetcode.com/problems/number-of-provinces/": ["Amazon","Microsoft","Google","Meta","Adobe"],
+  "https://leetcode.com/problems/flood-fill/": ["Amazon","Microsoft","Google"],
+  "https://leetcode.com/problems/number-of-enclaves/": ["Amazon","Google"],
+  "https://leetcode.com/problems/course-schedule/": ["Amazon","Apple","ByteDance","Google","Microsoft","Meta","Bloomberg","Adobe"],
+  "https://leetcode.com/problems/find-eventual-safe-states/": ["Amazon","Google"],
+  "https://leetcode.com/problems/graph-valid-tree/": ["Amazon","Google","Meta","LinkedIn"],
+  "https://leetcode.com/problems/redundant-connection/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/course-schedule-ii/": ["Amazon","Microsoft","Google","Apple","Bloomberg","Meta","Adobe"],
+  "https://leetcode.com/problems/alien-dictionary/": ["Amazon","Google","Airbnb","Meta","Microsoft","Pinterest","Apple"],
+  "https://leetcode.com/problems/parallel-courses/": ["Google","Amazon"],
+  "https://leetcode.com/problems/minimum-height-trees/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/": ["Google","Amazon"],
+  "https://leetcode.com/problems/network-delay-time/": ["Amazon","Google","Microsoft","Apple"],
+  "https://leetcode.com/problems/path-with-minimum-effort/": ["Amazon","Google"],
+  "https://leetcode.com/problems/swim-in-rising-water/": ["Amazon","Google"],
+  "https://leetcode.com/problems/cheapest-flights-within-k-stops/": ["Amazon","Microsoft","Google","Apple","Goldman Sachs"],
+  "https://leetcode.com/problems/path-with-maximum-probability/": ["Amazon","Google"],
+  "https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/": ["Amazon","Google"],
+  "https://leetcode.com/problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid/": ["Google","Amazon"],
+  "https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/": ["Google","Amazon","Microsoft"],
+  "https://leetcode.com/problems/min-cost-to-connect-all-points/": ["Amazon","Microsoft","Google"],
+  "https://leetcode.com/problems/connecting-cities-with-minimum-cost/": ["Amazon","Google"],
+  "https://leetcode.com/problems/optimize-water-distribution-in-a-village/": ["Amazon","Google"],
+  "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/": ["Amazon","Google","Meta","Microsoft"],
+  "https://leetcode.com/problems/accounts-merge/": ["Amazon","Meta","Google","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/": ["Amazon","Google"],
+  "https://leetcode.com/problems/number-of-operations-to-make-network-connected/": ["Amazon","Microsoft","Google"],
+  "https://leetcode.com/problems/satisfiability-of-equality-equations/": ["Google","Amazon"],
+  "https://leetcode.com/problems/is-graph-bipartite/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/possible-bipartition/": ["Amazon","Google"],
+  "https://leetcode.com/problems/critical-connections-in-a-network/": ["Amazon","Microsoft","Google","Meta","ByteDance"],
+  "https://leetcode.com/problems/reconstruct-itinerary/": ["Amazon","Google","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/cracking-the-safe/": ["Google","Amazon"],
+  "https://leetcode.com/problems/clone-graph/": ["Amazon","Microsoft","Meta","Google","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/evaluate-division/": ["Google","Amazon","Microsoft","Meta","Bloomberg","Uber"],
+  "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/": ["Amazon","Google","Apple","Meta","Microsoft"],
+  "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/": ["Amazon","Google"],
+  "https://leetcode.com/problems/largest-color-value-in-a-directed-graph/": ["Google","Amazon"],
+};
+
+function tagsFor(url) { return TAGS[url] || []; }
+
+function buildCompanyFilterOptions() {
+  const set = new Set();
+  Object.values(TAGS).forEach(arr => arr.forEach(c => set.add(c)));
+  const sorted = [...set].sort();
+  const sel = document.getElementById('companyFilter');
+  sorted.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c; opt.textContent = c;
+    sel.appendChild(opt);
+  });
+}
+
+// =========== render ===========
+const sheet = document.getElementById('sheet');
+const STORAGE_KEY = 'dsa_sheet_progress_v2';
+let progress = {};
+try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) { progress = {}; }
+
+function idFor(topic, patIdx, qIdx) { return `${topic}-${patIdx}-${qIdx}`; }
+
+function render() {
+  sheet.innerHTML = '';
+  let total = 0, done = 0;
+  DATA.forEach(group => {
+    const sec = document.createElement('section');
+    sec.className = 'topic-section';
+    sec.dataset.topic = group.topic;
+
+    let gTotal = 0, gDone = 0;
+    group.patterns.forEach(p => { gTotal += p.questions.length; });
+    group.patterns.forEach((p, pi) => {
+      p.questions.forEach((q, qi) => { if (progress[idFor(group.topic, pi, qi)]) gDone++; });
+    });
+    total += gTotal; done += gDone;
+
+    sec.innerHTML = `
+      <div class="topic-header">
+        <span class="topic-dot" style="background:${group.color}"></span>
+        <h2 class="topic-title">${group.topicName}</h2>
+        <span class="topic-count" data-topic-count="${group.topic}">${group.patterns.length} patterns · ${gDone}/${gTotal}</span>
+      </div>
+    `;
+
+    group.patterns.forEach((pat, pi) => {
+      const patDone = pat.questions.filter((_,qi) => progress[idFor(group.topic, pi, qi)]).length;
+      const block = document.createElement('div');
+      block.className = 'pattern-block';
+      block.dataset.pattern = `${group.topic}-${pi}`;
+      block.innerHTML = `
+        <div class="pattern-head">
+          <div class="pattern-name">${pat.name}</div>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <span class="pattern-meta" data-pattern-meta="${group.topic}-${pi}">${patDone}/${pat.questions.length}</span>
+            <span class="chev">›</span>
+          </div>
+        </div>
+        <div class="pattern-body">
+          ${pat.questions.map((q, qi) => {
+            const id = idFor(group.topic, pi, qi);
+            const checked = progress[id];
+            const srcLabel = q.src === 'lc' ? 'LeetCode →' : 'GFG →';
+            const cos = tagsFor(q.url);
+            const cosHtml = cos.length ? `<div class="q-cos">${cos.map(c => {
+              const cls = FAANG.has(c) ? 'co-tag faang' : INDIAN.has(c) ? 'co-tag indian' : 'co-tag';
+              return `<span class="${cls}" data-co="${c}">${c}</span>`;
+            }).join('')}</div>` : '';
+            const searchStr = (q.t + ' ' + pat.name + ' ' + cos.join(' ')).toLowerCase();
+            return `
+              <div class="q-row ${checked?'done':''}" data-id="${id}" data-search="${searchStr}" data-cos="${cos.join('|')}">
+                <div class="chk ${checked?'checked':''}" data-toggle="${id}"></div>
+                <div class="q-main">
+                  <div class="q-title">${q.t}</div>
+                  ${cosHtml}
+                </div>
+                <span class="q-diff ${q.d}">${q.d === 'med' ? 'Medium' : q.d === 'easy' ? 'Easy' : 'Hard'}</span>
+                <a class="q-link ${q.src}" href="${q.url}" target="_blank" rel="noopener">${srcLabel}</a>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+      sec.appendChild(block);
+    });
+    sheet.appendChild(sec);
+  });
+
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('doneCount').textContent = done;
+  document.getElementById('progFill').style.width = (total ? (done/total*100) : 0) + '%';
+
+  sheet.querySelectorAll('.pattern-head').forEach(h => {
+    h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+  });
+  sheet.querySelectorAll('.chk').forEach(c => {
+    c.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = c.dataset.toggle;
+      progress[id] = !progress[id];
+      if (!progress[id]) delete progress[id];
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch(e) {}
+
+      // Update in place — do NOT re-render or re-filter, so the row stays visible
+      const row = c.closest('.q-row');
+      if (progress[id]) {
+        c.classList.add('checked');
+        row.classList.add('done');
+      } else {
+        c.classList.remove('checked');
+        row.classList.remove('done');
+      }
+      updateCounters();
+    });
+  });
+  sheet.querySelectorAll('.q-row').forEach(r => {
+    r.addEventListener('click', (e) => {
+      if (e.target.closest('a') || e.target.classList.contains('chk')) return;
+      const chk = r.querySelector('.chk');
+      chk.click();
+    });
+  });
+}
+
+let currentFilter = 'all';
+
+function updateCounters() {
+  let total = 0, done = 0;
+  DATA.forEach(group => {
+    let gTotal = 0, gDone = 0;
+    group.patterns.forEach((p, pi) => {
+      let patDone = 0;
+      p.questions.forEach((q, qi) => {
+        if (progress[idFor(group.topic, pi, qi)]) patDone++;
+      });
+      gTotal += p.questions.length;
+      gDone += patDone;
+      const pm = document.querySelector(`[data-pattern-meta="${group.topic}-${pi}"]`);
+      if (pm) pm.textContent = `${patDone}/${p.questions.length}`;
+    });
+    total += gTotal; done += gDone;
+    const tc = document.querySelector(`[data-topic-count="${group.topic}"]`);
+    if (tc) tc.textContent = `${group.patterns.length} patterns · ${gDone}/${gTotal}`;
+  });
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('doneCount').textContent = done;
+  document.getElementById('progFill').style.width = (total ? (done/total*100) : 0) + '%';
+}
+
+const filterPills = document.querySelectorAll('.pill');
+filterPills.forEach(p => p.addEventListener('click', () => {
+  filterPills.forEach(x => x.classList.remove('active'));
+  p.classList.add('active');
+  currentFilter = p.dataset.filter;
+  applyFilters();
+}));
+const searchBox = document.getElementById('searchBox');
+searchBox.addEventListener('input', applyFilters);
+
+const companyFilter = document.getElementById('companyFilter');
+companyFilter.addEventListener('change', applyFilters);
+
+// Clicking a company tag filters by that company
+document.getElementById('sheet').addEventListener('click', (e) => {
+  const tag = e.target.closest('.co-tag');
+  if (tag && tag.dataset.co) {
+    e.stopPropagation();
+    companyFilter.value = tag.dataset.co;
+    applyFilters();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+
+function applyFilters() {
+  const q = searchBox.value.trim().toLowerCase();
+  const co = document.getElementById('companyFilter').value;
+
+  // Cheat sheet mode
+  if (currentFilter === 'cheat') {
+    document.getElementById('sheet').style.display = 'none';
+    document.getElementById('cheatSheet').style.display = 'block';
+    searchBox.style.display = 'none';
+    document.getElementById('companyFilter').style.display = 'none';
+    document.getElementById('resetBtn').style.display = 'none';
+    return;
+  } else {
+    document.getElementById('sheet').style.display = '';
+    document.getElementById('cheatSheet').style.display = 'none';
+    searchBox.style.display = '';
+    document.getElementById('companyFilter').style.display = '';
+    document.getElementById('resetBtn').style.display = '';
+  }
+
+  document.querySelectorAll('.topic-section').forEach(sec => {
+    const topicMatch = currentFilter === 'all' || currentFilter === 'todo' || sec.dataset.topic === currentFilter;
+    sec.style.display = topicMatch ? '' : 'none';
+    if (!topicMatch) return;
+
+    let secVisible = 0;
+    sec.querySelectorAll('.pattern-block').forEach(block => {
+      let blockVisible = 0;
+      block.querySelectorAll('.q-row').forEach(row => {
+        const matchesQ = !q || row.dataset.search.includes(q);
+        const isDone = row.classList.contains('done');
+        const matchesTodo = currentFilter !== 'todo' || !isDone;
+        const rowCos = row.dataset.cos ? row.dataset.cos.split('|') : [];
+        const matchesCo = !co || rowCos.includes(co);
+        const show = matchesQ && matchesTodo && matchesCo;
+        row.style.display = show ? '' : 'none';
+        if (show) blockVisible++;
+      });
+      block.style.display = blockVisible ? '' : 'none';
+      if (blockVisible && (q || currentFilter === 'todo' || co)) block.classList.add('open');
+      if (blockVisible) secVisible += blockVisible;
+    });
+    sec.style.display = secVisible ? '' : 'none';
+  });
+}
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (confirm('Clear all checked items?')) {
+    progress = {};
+    try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+    render();
+    applyFilters();
+  }
+});
+
+// ========== CHEAT SHEET ==========
+const CHEAT = {
+  whenToUse: [
+    { category: "Linear Structures", items: [
+      { name: "Array", best: "Random access by index, dense data, cache locality, fixed-size collections.", practical: "DP memo tables, pixel buffers, lookup tables, hash table internal storage.", note: "Insert/delete in middle costs O(n) — shift everything." },
+      { name: "Dynamic Array", best: "Resizable random-access list — most common 'list' container.", practical: "Java ArrayList, Python list, C++ std::vector, Go slice.", note: "Append amortized O(1); resizes by doubling capacity." },
+      { name: "Singly Linked List", best: "Frequent insert/delete at known position; no random access needed.", practical: "Adjacency lists in graphs, simple stacks, hash table chaining.", note: "Cache-unfriendly; no O(1) random access (O(n) seek)." },
+      { name: "Doubly Linked List", best: "O(1) insert/delete at both ends; delete a node given its reference.", practical: "LRU cache (with hash map), browser history, music playlist, Java's LinkedList.", note: "2× pointer overhead vs singly linked." },
+      { name: "Circular Linked List", best: "Round-robin / cyclic iteration where 'end' loops to 'start'.", practical: "CPU round-robin scheduling, Josephus problem, repeating playlists, MMU page replacement.", note: "" },
+      { name: "Stack (LIFO)", best: "Last-in-first-out: undo, parsing, backtracking, monotonic problems.", practical: "Call stack, browser back button, expression evaluation, DFS, balanced parentheses.", note: "Push/pop/peek all O(1)." },
+      { name: "Queue (FIFO)", best: "First-in-first-out: BFS, task scheduling, buffering.", practical: "Print spooler, message queues (Kafka, RabbitMQ), BFS level-order, CPU job queue.", note: "Use ArrayDeque, not LinkedList, in Java." },
+      { name: "Deque (Double-ended Queue)", best: "Both-end O(1) ops; sliding window max/min via monotonic deque.", practical: "Java ArrayDeque, Python collections.deque, sliding window problems.", note: "Faster than LinkedList for both stack and queue use cases." },
+    ]},
+    { category: "Hash-Based Structures", items: [
+      { name: "Hash Map (Dictionary)", best: "O(1) average lookup by key; counting; caching; constant-time membership.", practical: "Java HashMap, Python dict, in-memory caches, two-sum, frequency counting.", note: "Worst-case O(n) with bad hashes; no ordering." },
+      { name: "Hash Set", best: "Membership testing, deduplication, fast lookup.", practical: "Visited-set in BFS/DFS, unique-element tracking, set intersection/union.", note: "Like HashMap minus values." },
+      { name: "LinkedHashMap", best: "O(1) hash lookup + maintains insertion (or access) order.", practical: "LRU cache (Java provides this directly), order-preserving caches.", note: "Hash map + doubly linked list combined." },
+    ]},
+    { category: "Tree Structures", items: [
+      { name: "BST (Unbalanced)", best: "Educational; tiny structured data with random insertion order.", practical: "Rarely used directly — almost always replaced by balanced variants.", note: "Degenerates to linked list (O(n)) on sorted input. Avoid in production." },
+      { name: "AVL Tree", best: "Read-heavy workloads where lookups must be as fast as possible.", practical: "In-memory database indexes, anywhere strict balance matters more than write speed.", note: "Stricter balance than Red-Black → faster search, slightly slower insert/delete." },
+      { name: "Red-Black Tree", best: "General-purpose balanced BST when both reads and writes are frequent.", practical: "Java TreeMap/TreeSet, C++ std::map/std::set, Linux CFS scheduler, epoll timer.", note: "Industry default for ordered associative containers." },
+      { name: "B-Tree / B+ Tree", best: "Disk-backed storage where each node is a disk block.", practical: "MySQL InnoDB indexes, PostgreSQL, ext4 directories, NTFS, MongoDB WiredTiger.", note: "Optimized for slow I/O; minimizes block reads (depth log_b n)." },
+      { name: "Binary Heap (Priority Queue)", best: "Top-K, scheduling by priority, repeated min/max extraction.", practical: "Dijkstra's shortest path, A* search, OS process scheduler, event simulation, K-way merge.", note: "Stored as array; O(1) peek, O(log n) push/pop." },
+      { name: "Segment Tree", best: "Range queries with point or range updates (sum, min, max, GCD).", practical: "Competitive programming, range-aggregate analytics, online statistics.", note: "Space O(4n); O(log n) per query/update." },
+      { name: "Fenwick Tree (BIT)", best: "Prefix sums with point updates — simpler & half the space of segment trees.", practical: "Inversion counting, dynamic order statistics, frequency arrays.", note: "Less flexible than segment tree; great when only prefix-sum-style queries are needed." },
+      { name: "Trie (Prefix Tree)", best: "Prefix-based search, longest-prefix-match, autocomplete.", practical: "Search-bar autocomplete, T9/swipe keyboards, IP routing tables, spell-check, word games.", note: "O(m) per op (m = key length). Memory-heavy without compression." },
+    ]},
+    { category: "Graph Structures", items: [
+      { name: "Adjacency List", best: "Sparse graphs (most real-world graphs).", practical: "Social networks, web crawl graphs, road maps, dependency graphs.", note: "Space O(V+E); iterating neighbors is fast." },
+      { name: "Adjacency Matrix", best: "Dense graphs OR when 'does edge (u,v) exist?' must be O(1).", practical: "Flight networks (small dense), graph coloring, Floyd-Warshall.", note: "Space O(V²) — wasteful for sparse graphs." },
+      { name: "Union-Find (DSU)", best: "Connected components, dynamic connectivity, MST building.", practical: "Kruskal's MST, network connectivity checks, image segmentation, percolation.", note: "Near O(1) per op with path compression + union by rank." },
+    ]},
+  ],
+
+  opComplexity: [
+    { ds: "Array",              acc:"1",   srch:"n",     ins:"n",     del:"n",     space:"n" },
+    { ds: "Sorted Array",       acc:"1",   srch:"logn",  ins:"n",     del:"n",     space:"n" },
+    { ds: "Dynamic Array",      acc:"1",   srch:"n",     ins:"1*",    del:"n",     space:"n" },
+    { ds: "Singly Linked List", acc:"n",   srch:"n",     ins:"1**",   del:"1**",   space:"n" },
+    { ds: "Doubly Linked List", acc:"n",   srch:"n",     ins:"1**",   del:"1**",   space:"n" },
+    { ds: "Stack",              acc:"n",   srch:"n",     ins:"1",     del:"1",     space:"n" },
+    { ds: "Queue",              acc:"n",   srch:"n",     ins:"1",     del:"1",     space:"n" },
+    { ds: "Deque",              acc:"1",   srch:"n",     ins:"1",     del:"1",     space:"n" },
+    { ds: "Hash Table",         acc:"na",  srch:"1avg",  ins:"1avg",  del:"1avg",  space:"n" },
+    { ds: "BST (average)",      acc:"logn",srch:"logn",  ins:"logn",  del:"logn",  space:"n" },
+    { ds: "BST (worst)",        acc:"n",   srch:"n",     ins:"n",     del:"n",     space:"n" },
+    { ds: "AVL Tree",           acc:"logn",srch:"logn",  ins:"logn",  del:"logn",  space:"n" },
+    { ds: "Red-Black Tree",     acc:"logn",srch:"logn",  ins:"logn",  del:"logn",  space:"n" },
+    { ds: "B-Tree",             acc:"logn",srch:"logn",  ins:"logn",  del:"logn",  space:"n" },
+    { ds: "Binary Heap",        acc:"na",  srch:"n",     ins:"logn",  del:"logn",  space:"n" },
+    { ds: "Trie",               acc:"na",  srch:"m",     ins:"m",     del:"m",     space:"trie" },
+    { ds: "Segment Tree",       acc:"na",  srch:"logn",  ins:"logn",  del:"logn",  space:"n" },
+    { ds: "Fenwick Tree (BIT)", acc:"na",  srch:"logn",  ins:"logn",  del:"logn",  space:"n" },
+    { ds: "Union-Find (DSU)",   acc:"na",  srch:"alpha", ins:"alpha", del:"na",    space:"n" },
+  ],
+
+  graphAlgos: [
+    { algo: "BFS / DFS",                    time:"V+E",        space:"V",  note:"Graph traversal — foundation of most graph algorithms." },
+    { algo: "Dijkstra (binary heap)",       time:"(V+E)logV",  space:"V",  note:"Single-source shortest path; non-negative weights only." },
+    { algo: "Dijkstra (Fibonacci heap)",    time:"E+VlogV",    space:"V",  note:"Theoretical optimum; rarely faster in practice due to constants." },
+    { algo: "Bellman-Ford",                 time:"VE",         space:"V",  note:"Handles negative weights; detects negative cycles." },
+    { algo: "Floyd-Warshall",               time:"V3",         space:"V2", note:"All-pairs shortest path; works with negative weights (no neg cycles)." },
+    { algo: "Kruskal's MST",                time:"ElogE",      space:"V",  note:"Sort edges + Union-Find." },
+    { algo: "Prim's MST (binary heap)",     time:"(V+E)logV",  space:"V",  note:"Grow MST one vertex at a time." },
+    { algo: "Topological Sort",             time:"V+E",        space:"V",  note:"Kahn's (BFS in-degree) or DFS post-order." },
+    { algo: "Tarjan's SCC",                 time:"V+E",        space:"V",  note:"Single-pass DFS using low-link values." },
+    { algo: "Kosaraju's SCC",               time:"V+E",        space:"V",  note:"Two DFS passes (original + transpose)." },
+    { algo: "Bridges & Articulation",       time:"V+E",        space:"V",  note:"Tarjan's algorithm with discovery/low times." },
+    { algo: "A* Search",                    time:"E",          space:"V",  note:"With admissible heuristic; degenerates to Dijkstra without one." },
+    { algo: "0/1 BFS (deque)",              time:"V+E",        space:"V",  note:"Shortest path when edge weights ∈ {0, 1}." },
+  ],
+
+  sorting: [
+    { algo:"Bubble Sort",     best:"n",     avg:"n2",     worst:"n2",     space:"1",    stable:true,  note:"Pedagogical only." },
+    { algo:"Selection Sort",  best:"n2",    avg:"n2",     worst:"n2",     space:"1",    stable:false, note:"Minimum swaps among O(n²)." },
+    { algo:"Insertion Sort",  best:"n",     avg:"n2",     worst:"n2",     space:"1",    stable:true,  note:"Fast for small/nearly-sorted arrays." },
+    { algo:"Merge Sort",      best:"nlogn", avg:"nlogn",  worst:"nlogn",  space:"n",    stable:true,  note:"Stable; predictable; needs O(n) extra space." },
+    { algo:"Quick Sort",      best:"nlogn", avg:"nlogn",  worst:"n2",     space:"logn", stable:false, note:"Fastest in practice; worst-case avoided with random pivot." },
+    { algo:"Heap Sort",       best:"nlogn", avg:"nlogn",  worst:"nlogn",  space:"1",    stable:false, note:"In-place; guaranteed O(n log n); poor cache behavior." },
+    { algo:"Counting Sort",   best:"nk",    avg:"nk",     worst:"nk",     space:"k",    stable:true,  note:"Non-comparison; only for small integer range k." },
+    { algo:"Radix Sort",      best:"nk",    avg:"nk",     worst:"nk",     space:"nk",   stable:true,  note:"Non-comparison; k = number of digits." },
+    { algo:"TimSort",         best:"n",     avg:"nlogn",  worst:"nlogn",  space:"n",    stable:true,  note:"Default in Java (Arrays.sort objects) and Python (sorted())." },
+  ],
+};
+
+function fmtC(c) {
+  const map = {
+    "1":      {cls:"c-best", txt:"O(1)"},
+    "1*":     {cls:"c-best", txt:"O(1)*"},
+    "1**":    {cls:"c-best", txt:"O(1)**"},
+    "1avg":   {cls:"c-best", txt:"O(1) avg"},
+    "logn":   {cls:"c-good", txt:"O(log n)"},
+    "n":      {cls:"c-mid",  txt:"O(n)"},
+    "m":      {cls:"c-mid",  txt:"O(m)"},
+    "k":      {cls:"c-mid",  txt:"O(k)"},
+    "nk":     {cls:"c-mid",  txt:"O(n·k)"},
+    "n+k":    {cls:"c-mid",  txt:"O(n+k)"},
+    "alpha":  {cls:"c-best", txt:"O(α(n))"},
+    "nlogn":  {cls:"c-warn", txt:"O(n log n)"},
+    "V":      {cls:"c-mid",  txt:"O(V)"},
+    "E":      {cls:"c-mid",  txt:"O(E)"},
+    "V+E":    {cls:"c-mid",  txt:"O(V+E)"},
+    "VE":     {cls:"c-bad",  txt:"O(V·E)"},
+    "V2":     {cls:"c-bad",  txt:"O(V²)"},
+    "V3":     {cls:"c-vbad", txt:"O(V³)"},
+    "(V+E)logV": {cls:"c-warn", txt:"O((V+E)·log V)"},
+    "E+VlogV":   {cls:"c-warn", txt:"O(E + V log V)"},
+    "ElogE":     {cls:"c-warn", txt:"O(E log E)"},
+    "n2":     {cls:"c-bad",  txt:"O(n²)"},
+    "trie":   {cls:"c-bad",  txt:"O(Σ·n·m)"},
+    "na":     {cls:"c-na",   txt:"—"}
+  };
+  const v = map[c];
+  if (!v) return `<span class="complexity c-mid">${c}</span>`;
+  if (v.cls === 'c-na') return `<span class="c-na">${v.txt}</span>`;
+  return `<span class="complexity ${v.cls}">${v.txt}</span>`;
+}
+
+function renderCheatSheet() {
+  const cs = document.getElementById('cheatSheet');
+  let h = '';
+
+  // Section 1: When to use what
+  h += `<section class="cheat-section">
+    <h2 class="cheat-title">Which Data Structure To Use</h2>
+    <p class="cheat-sub">Practical real-world mapping. Pick the structure whose strengths match what your problem does most often — and whose weaknesses don't bite you.</p>`;
+  CHEAT.whenToUse.forEach(cat => {
+    h += `<h3 class="cat-title">${cat.category}</h3><div class="cheat-grid">`;
+    cat.items.forEach(it => {
+      h += `<div class="cheat-card">
+        <div class="ds-name">${it.name}</div>
+        <div class="field-label">Best for</div>
+        <div class="field-val">${it.best}</div>
+        <div class="field-label">Used in practice</div>
+        <div class="field-val">${it.practical}</div>
+        ${it.note ? `<div class="field-label">Note</div><div class="field-val muted">${it.note}</div>` : ''}
+      </div>`;
+    });
+    h += `</div>`;
+  });
+  h += `</section>`;
+
+  // Section 2: Operation complexity
+  h += `<section class="cheat-section">
+    <h2 class="cheat-title">Operation Time Complexity</h2>
+    <p class="cheat-sub">Average case unless noted. <code>*</code> amortized · <code>**</code> with reference to node · m = key length · α = inverse Ackermann ≈ 4 for any practical n.</p>
+    <div style="overflow-x:auto"><table class="cheat-table">
+      <thead><tr>
+        <th>Data Structure</th><th>Access</th><th>Search</th><th>Insert</th><th>Delete</th><th>Space</th>
+      </tr></thead><tbody>`;
+  CHEAT.opComplexity.forEach(r => {
+    h += `<tr>
+      <td class="ds-cell">${r.ds}</td>
+      <td>${fmtC(r.acc)}</td>
+      <td>${fmtC(r.srch)}</td>
+      <td>${fmtC(r.ins)}</td>
+      <td>${fmtC(r.del)}</td>
+      <td>${fmtC(r.space)}</td>
+    </tr>`;
+  });
+  h += `</tbody></table></div></section>`;
+
+  // Section 3: Graph algorithms
+  h += `<section class="cheat-section">
+    <h2 class="cheat-title">Graph Algorithm Complexity</h2>
+    <p class="cheat-sub">V = vertices, E = edges. Pick by edge-weight constraints: non-negative → Dijkstra; negative allowed → Bellman-Ford; all-pairs → Floyd-Warshall.</p>
+    <div style="overflow-x:auto"><table class="cheat-table">
+      <thead><tr>
+        <th>Algorithm</th><th>Time</th><th>Space</th><th>When / Why</th>
+      </tr></thead><tbody>`;
+  CHEAT.graphAlgos.forEach(r => {
+    h += `<tr>
+      <td class="ds-cell">${r.algo}</td>
+      <td>${fmtC(r.time)}</td>
+      <td>${fmtC(r.space)}</td>
+      <td class="note-cell">${r.note}</td>
+    </tr>`;
+  });
+  h += `</tbody></table></div></section>`;
+
+  // Section 4: Sorting
+  h += `<section class="cheat-section">
+    <h2 class="cheat-title">Sorting Algorithm Complexity</h2>
+    <p class="cheat-sub">Stable = equal elements keep their relative order. In-place = O(1) or O(log n) extra space.</p>
+    <div style="overflow-x:auto"><table class="cheat-table">
+      <thead><tr>
+        <th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable</th><th>Note</th>
+      </tr></thead><tbody>`;
+  CHEAT.sorting.forEach(r => {
+    h += `<tr>
+      <td class="ds-cell">${r.algo}</td>
+      <td>${fmtC(r.best)}</td>
+      <td>${fmtC(r.avg)}</td>
+      <td>${fmtC(r.worst)}</td>
+      <td>${fmtC(r.space)}</td>
+      <td><span class="${r.stable ? 'stable-yes' : 'stable-no'}">${r.stable ? 'Yes' : 'No'}</span></td>
+      <td class="note-cell">${r.note}</td>
+    </tr>`;
+  });
+  h += `</tbody></table></div></section>`;
+
+  cs.innerHTML = h;
+}
+
+render();
+buildCompanyFilterOptions();
+renderCheatSheet();
+applyFilters();
+</script>
+</body>
+</html>
