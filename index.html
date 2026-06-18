@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>DSA Pattern Sheet — Arrays · Linked Lists · Trees · Graphs</title>
+<title>DSA Pattern Sheet — Arrays · Trees · Graphs · DP · Heap · Backtracking · Stack</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&display=swap" rel="stylesheet">
@@ -23,6 +23,10 @@
     --list: #6dd3ff;
     --tree: #82e09a;
     --graph: #c08bff;
+    --dp: #ff7eb3;
+    --heap: #55efc4;
+    --backtrack: #fdcb6e;
+    --stack: #74b9ff;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: 'JetBrains Mono', monospace; }
@@ -454,7 +458,7 @@
     <div>
       <div class="eyebrow">Pattern-based · Curated · Interview-grade</div>
       <h1>The DSA <span class="accent">Sheet</span>.</h1>
-      <p class="sub">Every recurring pattern across Arrays, Linked Lists, Trees, and Graphs — with the canonical problems that teach each one. Click a row to mark it done; progress persists locally.</p>
+      <p class="sub">Every recurring pattern across Arrays, Linked Lists, Trees, Graphs, Dynamic Programming, Heap, Backtracking, and Stack & Queue — with the canonical problems that teach each one. Click a row to mark it done; progress persists locally.</p>
     </div>
     <div class="stats">
       <div class="big" id="doneCount">0</div>
@@ -469,6 +473,10 @@
     <button class="pill" data-filter="list">Linked List</button>
     <button class="pill" data-filter="tree">Trees</button>
     <button class="pill" data-filter="graph">Graph</button>
+    <button class="pill" data-filter="dp">DP</button>
+    <button class="pill" data-filter="heap">Heap</button>
+    <button class="pill" data-filter="backtrack">Backtrack</button>
+    <button class="pill" data-filter="stack">Stack</button>
     <button class="pill" data-filter="todo">Unsolved</button>
     <button class="pill" data-filter="cheat">⚡ Cheat Sheet</button>
     <select class="company-filter" id="companyFilter">
@@ -487,6 +495,10 @@
       <span><span class="topic-dot" style="background:var(--list)"></span>Linked List</span>
       <span><span class="topic-dot" style="background:var(--tree)"></span>Trees</span>
       <span><span class="topic-dot" style="background:var(--graph)"></span>Graph</span>
+      <span><span class="topic-dot" style="background:var(--dp)"></span>DP</span>
+      <span><span class="topic-dot" style="background:var(--heap)"></span>Heap</span>
+      <span><span class="topic-dot" style="background:var(--backtrack)"></span>Backtrack</span>
+      <span><span class="topic-dot" style="background:var(--stack)"></span>Stack</span>
       <span><span class="q-diff easy">Easy</span></span>
       <span><span class="q-diff med">Med</span></span>
       <span><span class="q-diff hard">Hard</span></span>
@@ -1053,6 +1065,298 @@ const DATA = [
       },
     ]
   },
+
+  // ============ DYNAMIC PROGRAMMING ============
+  {
+    topic: "dp", topicName: "Dynamic Programming", color: "var(--dp)",
+    patterns: [
+      {
+        name: "1D DP — Linear (Fibonacci / Staircase)",
+        questions: [
+          { t: "Climbing Stairs", d: "easy", url: "https://leetcode.com/problems/climbing-stairs/", src: "lc" },
+          { t: "Min Cost Climbing Stairs", d: "easy", url: "https://leetcode.com/problems/min-cost-climbing-stairs/", src: "lc" },
+          { t: "House Robber", d: "med", url: "https://leetcode.com/problems/house-robber/", src: "lc" },
+          { t: "House Robber II (Circular)", d: "med", url: "https://leetcode.com/problems/house-robber-ii/", src: "lc" },
+          { t: "Decode Ways", d: "med", url: "https://leetcode.com/problems/decode-ways/", src: "lc" },
+          { t: "Fibonacci Number", d: "easy", url: "https://leetcode.com/problems/fibonacci-number/", src: "lc" },
+        ]
+      },
+      {
+        name: "2D / Grid DP",
+        questions: [
+          { t: "Unique Paths", d: "med", url: "https://leetcode.com/problems/unique-paths/", src: "lc" },
+          { t: "Unique Paths II (with Obstacles)", d: "med", url: "https://leetcode.com/problems/unique-paths-ii/", src: "lc" },
+          { t: "Minimum Path Sum", d: "med", url: "https://leetcode.com/problems/minimum-path-sum/", src: "lc" },
+          { t: "Triangle", d: "med", url: "https://leetcode.com/problems/triangle/", src: "lc" },
+          { t: "Dungeon Game", d: "hard", url: "https://leetcode.com/problems/dungeon-game/", src: "lc" },
+          { t: "Maximal Square", d: "med", url: "https://leetcode.com/problems/maximal-square/", src: "lc" },
+          { t: "Maximal Rectangle", d: "hard", url: "https://leetcode.com/problems/maximal-rectangle/", src: "lc" },
+        ]
+      },
+      {
+        name: "0/1 Knapsack",
+        questions: [
+          { t: "Partition Equal Subset Sum", d: "med", url: "https://leetcode.com/problems/partition-equal-subset-sum/", src: "lc" },
+          { t: "Target Sum", d: "med", url: "https://leetcode.com/problems/target-sum/", src: "lc" },
+          { t: "Last Stone Weight II", d: "med", url: "https://leetcode.com/problems/last-stone-weight-ii/", src: "lc" },
+          { t: "0/1 Knapsack Problem", d: "med", url: "https://www.geeksforgeeks.org/0-1-knapsack-problem-dp-10/", src: "gfg" },
+          { t: "Count of Subsets with Given Sum", d: "med", url: "https://www.geeksforgeeks.org/count-of-subsets-with-sum-equal-to-x/", src: "gfg" },
+        ]
+      },
+      {
+        name: "Unbounded Knapsack",
+        questions: [
+          { t: "Coin Change", d: "med", url: "https://leetcode.com/problems/coin-change/", src: "lc" },
+          { t: "Coin Change II", d: "med", url: "https://leetcode.com/problems/coin-change-ii/", src: "lc" },
+          { t: "Integer Break", d: "med", url: "https://leetcode.com/problems/integer-break/", src: "lc" },
+          { t: "Perfect Squares", d: "med", url: "https://leetcode.com/problems/perfect-squares/", src: "lc" },
+          { t: "Unbounded Knapsack", d: "med", url: "https://www.geeksforgeeks.org/unbounded-knapsack-repetition-items-allowed/", src: "gfg" },
+        ]
+      },
+      {
+        name: "Longest Common Subsequence (LCS)",
+        questions: [
+          { t: "Longest Common Subsequence", d: "med", url: "https://leetcode.com/problems/longest-common-subsequence/", src: "lc" },
+          { t: "Edit Distance", d: "hard", url: "https://leetcode.com/problems/edit-distance/", src: "lc" },
+          { t: "Shortest Common Supersequence", d: "hard", url: "https://leetcode.com/problems/shortest-common-supersequence/", src: "lc" },
+          { t: "Delete Operation for Two Strings", d: "med", url: "https://leetcode.com/problems/delete-operation-for-two-strings/", src: "lc" },
+          { t: "Longest Palindromic Subsequence", d: "med", url: "https://leetcode.com/problems/longest-palindromic-subsequence/", src: "lc" },
+          { t: "Distinct Subsequences", d: "hard", url: "https://leetcode.com/problems/distinct-subsequences/", src: "lc" },
+        ]
+      },
+      {
+        name: "Longest Increasing Subsequence (LIS)",
+        questions: [
+          { t: "Longest Increasing Subsequence", d: "med", url: "https://leetcode.com/problems/longest-increasing-subsequence/", src: "lc" },
+          { t: "Russian Doll Envelopes", d: "hard", url: "https://leetcode.com/problems/russian-doll-envelopes/", src: "lc" },
+          { t: "Number of Longest Increasing Subsequences", d: "med", url: "https://leetcode.com/problems/number-of-longest-increasing-subsequence/", src: "lc" },
+          { t: "Maximum Length of Pair Chain", d: "med", url: "https://leetcode.com/problems/maximum-length-of-pair-chain/", src: "lc" },
+          { t: "Longest Bitonic Subsequence", d: "med", url: "https://www.geeksforgeeks.org/longest-bitonic-subsequence-dp-15/", src: "gfg" },
+        ]
+      },
+      {
+        name: "Stock / State Machine DP",
+        questions: [
+          { t: "Best Time to Buy and Sell Stock II", d: "med", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/", src: "lc" },
+          { t: "Best Time to Buy and Sell Stock III", d: "hard", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/", src: "lc" },
+          { t: "Best Time to Buy and Sell Stock IV", d: "hard", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/", src: "lc" },
+          { t: "Best Time to Buy and Sell Stock with Cooldown", d: "med", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/", src: "lc" },
+          { t: "Best Time to Buy and Sell Stock with Transaction Fee", d: "med", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/", src: "lc" },
+        ]
+      },
+      {
+        name: "Palindrome DP",
+        questions: [
+          { t: "Longest Palindromic Substring", d: "med", url: "https://leetcode.com/problems/longest-palindromic-substring/", src: "lc" },
+          { t: "Palindromic Substrings", d: "med", url: "https://leetcode.com/problems/palindromic-substrings/", src: "lc" },
+          { t: "Minimum Insertion Steps to Make a String Palindrome", d: "hard", url: "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/", src: "lc" },
+          { t: "Palindrome Partitioning II", d: "hard", url: "https://leetcode.com/problems/palindrome-partitioning-ii/", src: "lc" },
+        ]
+      },
+      {
+        name: "Interval DP",
+        questions: [
+          { t: "Burst Balloons", d: "hard", url: "https://leetcode.com/problems/burst-balloons/", src: "lc" },
+          { t: "Strange Printer", d: "hard", url: "https://leetcode.com/problems/strange-printer/", src: "lc" },
+          { t: "Stone Game", d: "med", url: "https://leetcode.com/problems/stone-game/", src: "lc" },
+          { t: "Stone Game II", d: "med", url: "https://leetcode.com/problems/stone-game-ii/", src: "lc" },
+          { t: "Minimum Cost Tree from Leaf Values", d: "med", url: "https://leetcode.com/problems/minimum-cost-tree-from-leaf-values/", src: "lc" },
+          { t: "Matrix Chain Multiplication", d: "hard", url: "https://www.geeksforgeeks.org/matrix-chain-multiplication-dp-8/", src: "gfg" },
+        ]
+      },
+      {
+        name: "String / Word DP",
+        questions: [
+          { t: "Word Break", d: "med", url: "https://leetcode.com/problems/word-break/", src: "lc" },
+          { t: "Word Break II", d: "hard", url: "https://leetcode.com/problems/word-break-ii/", src: "lc" },
+          { t: "Wildcard Matching", d: "hard", url: "https://leetcode.com/problems/wildcard-matching/", src: "lc" },
+          { t: "Regular Expression Matching", d: "hard", url: "https://leetcode.com/problems/regular-expression-matching/", src: "lc" },
+          { t: "Interleaving String", d: "med", url: "https://leetcode.com/problems/interleaving-string/", src: "lc" },
+        ]
+      },
+      {
+        name: "DP with Bitmask",
+        questions: [
+          { t: "Partition to K Equal Sum Subsets", d: "med", url: "https://leetcode.com/problems/partition-to-k-equal-sum-subsets/", src: "lc" },
+          { t: "Shortest Path Visiting All Nodes", d: "hard", url: "https://leetcode.com/problems/shortest-path-visiting-all-nodes/", src: "lc" },
+          { t: "Number of Ways to Wear Different Hats", d: "hard", url: "https://leetcode.com/problems/number-of-ways-to-wear-different-hats-to-each-other/", src: "lc" },
+          { t: "Travelling Salesman Problem (TSP)", d: "hard", url: "https://www.geeksforgeeks.org/travelling-salesman-problem-using-dynamic-programming/", src: "gfg" },
+        ]
+      },
+    ]
+  },
+
+  // ============ HEAP / PRIORITY QUEUE ============
+  {
+    topic: "heap", topicName: "Heap / Priority Queue", color: "var(--heap)",
+    patterns: [
+      {
+        name: "Top K Elements",
+        questions: [
+          { t: "Kth Largest Element in an Array", d: "med", url: "https://leetcode.com/problems/kth-largest-element-in-an-array/", src: "lc" },
+          { t: "Kth Largest Element in a Stream", d: "easy", url: "https://leetcode.com/problems/kth-largest-element-in-a-stream/", src: "lc" },
+          { t: "K Closest Points to Origin", d: "med", url: "https://leetcode.com/problems/k-closest-points-to-origin/", src: "lc" },
+          { t: "Top K Frequent Words", d: "med", url: "https://leetcode.com/problems/top-k-frequent-words/", src: "lc" },
+          { t: "Find K Closest Elements", d: "med", url: "https://leetcode.com/problems/find-k-closest-elements/", src: "lc" },
+          { t: "Sort Characters By Frequency", d: "med", url: "https://leetcode.com/problems/sort-characters-by-frequency/", src: "lc" },
+        ]
+      },
+      {
+        name: "Two Heaps (Running Median)",
+        questions: [
+          { t: "Find Median from Data Stream", d: "hard", url: "https://leetcode.com/problems/find-median-from-data-stream/", src: "lc" },
+          { t: "Sliding Window Median", d: "hard", url: "https://leetcode.com/problems/sliding-window-median/", src: "lc" },
+          { t: "IPO", d: "hard", url: "https://leetcode.com/problems/ipo/", src: "lc" },
+        ]
+      },
+      {
+        name: "K-Way Merge",
+        questions: [
+          { t: "Kth Smallest Element in a Sorted Matrix", d: "med", url: "https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/", src: "lc" },
+          { t: "Smallest Range Covering Elements from K Lists", d: "hard", url: "https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/", src: "lc" },
+          { t: "Find K Pairs with Smallest Sums", d: "med", url: "https://leetcode.com/problems/find-k-pairs-with-smallest-sums/", src: "lc" },
+        ]
+      },
+      {
+        name: "Scheduling / Task Problems",
+        questions: [
+          { t: "Task Scheduler", d: "med", url: "https://leetcode.com/problems/task-scheduler/", src: "lc" },
+          { t: "Reorganize String", d: "med", url: "https://leetcode.com/problems/reorganize-string/", src: "lc" },
+          { t: "Rearrange String k Distance Apart", d: "hard", url: "https://leetcode.com/problems/rearrange-string-k-distance-apart/", src: "lc" },
+          { t: "Maximum Frequency Stack", d: "hard", url: "https://leetcode.com/problems/maximum-frequency-stack/", src: "lc" },
+          { t: "Furthest Building You Can Reach", d: "med", url: "https://leetcode.com/problems/furthest-building-you-can-reach/", src: "lc" },
+        ]
+      },
+      {
+        name: "Greedy with Heap",
+        questions: [
+          { t: "Minimum Number of Refueling Stops", d: "hard", url: "https://leetcode.com/problems/minimum-number-of-refueling-stops/", src: "lc" },
+          { t: "Minimum Cost to Hire K Workers", d: "hard", url: "https://leetcode.com/problems/minimum-cost-to-hire-k-workers/", src: "lc" },
+          { t: "Maximum Performance of a Team", d: "hard", url: "https://leetcode.com/problems/maximum-performance-of-a-team/", src: "lc" },
+          { t: "Trapping Rain Water II", d: "hard", url: "https://leetcode.com/problems/trapping-rain-water-ii/", src: "lc" },
+        ]
+      },
+    ]
+  },
+
+  // ============ BACKTRACKING ============
+  {
+    topic: "backtrack", topicName: "Backtracking", color: "var(--backtrack)",
+    patterns: [
+      {
+        name: "Subsets / Power Set",
+        questions: [
+          { t: "Subsets", d: "med", url: "https://leetcode.com/problems/subsets/", src: "lc" },
+          { t: "Subsets II (with duplicates)", d: "med", url: "https://leetcode.com/problems/subsets-ii/", src: "lc" },
+          { t: "Letter Case Permutation", d: "med", url: "https://leetcode.com/problems/letter-case-permutation/", src: "lc" },
+        ]
+      },
+      {
+        name: "Permutations",
+        questions: [
+          { t: "Permutations", d: "med", url: "https://leetcode.com/problems/permutations/", src: "lc" },
+          { t: "Permutations II (with duplicates)", d: "med", url: "https://leetcode.com/problems/permutations-ii/", src: "lc" },
+          { t: "Next Permutation", d: "med", url: "https://leetcode.com/problems/next-permutation/", src: "lc" },
+          { t: "Permutation Sequence", d: "hard", url: "https://leetcode.com/problems/permutation-sequence/", src: "lc" },
+        ]
+      },
+      {
+        name: "Combinations",
+        questions: [
+          { t: "Combinations", d: "med", url: "https://leetcode.com/problems/combinations/", src: "lc" },
+          { t: "Combination Sum", d: "med", url: "https://leetcode.com/problems/combination-sum/", src: "lc" },
+          { t: "Combination Sum II", d: "med", url: "https://leetcode.com/problems/combination-sum-ii/", src: "lc" },
+          { t: "Combination Sum III", d: "med", url: "https://leetcode.com/problems/combination-sum-iii/", src: "lc" },
+          { t: "Letter Combinations of a Phone Number", d: "med", url: "https://leetcode.com/problems/letter-combinations-of-a-phone-number/", src: "lc" },
+        ]
+      },
+      {
+        name: "N-Queens / Grid Constraint",
+        questions: [
+          { t: "N-Queens", d: "hard", url: "https://leetcode.com/problems/n-queens/", src: "lc" },
+          { t: "N-Queens II", d: "hard", url: "https://leetcode.com/problems/n-queens-ii/", src: "lc" },
+          { t: "Sudoku Solver", d: "hard", url: "https://leetcode.com/problems/sudoku-solver/", src: "lc" },
+          { t: "Word Search", d: "med", url: "https://leetcode.com/problems/word-search/", src: "lc" },
+          { t: "Knight's Tour Problem", d: "hard", url: "https://www.geeksforgeeks.org/the-knights-tour-problem/", src: "gfg" },
+        ]
+      },
+      {
+        name: "Palindrome Partitioning / Restore",
+        questions: [
+          { t: "Palindrome Partitioning", d: "med", url: "https://leetcode.com/problems/palindrome-partitioning/", src: "lc" },
+          { t: "Restore IP Addresses", d: "med", url: "https://leetcode.com/problems/restore-ip-addresses/", src: "lc" },
+          { t: "Expression Add Operators", d: "hard", url: "https://leetcode.com/problems/expression-add-operators/", src: "lc" },
+          { t: "Remove Invalid Parentheses", d: "hard", url: "https://leetcode.com/problems/remove-invalid-parentheses/", src: "lc" },
+        ]
+      },
+      {
+        name: "Generate / Build Structures",
+        questions: [
+          { t: "Generate Parentheses", d: "med", url: "https://leetcode.com/problems/generate-parentheses/", src: "lc" },
+          { t: "Different Ways to Add Parentheses", d: "med", url: "https://leetcode.com/problems/different-ways-to-add-parentheses/", src: "lc" },
+          { t: "Beautiful Arrangement", d: "med", url: "https://leetcode.com/problems/beautiful-arrangement/", src: "lc" },
+          { t: "Unique Binary Search Trees II", d: "med", url: "https://leetcode.com/problems/unique-binary-search-trees-ii/", src: "lc" },
+        ]
+      },
+    ]
+  },
+
+  // ============ STACK & QUEUE ============
+  {
+    topic: "stack", topicName: "Stack & Queue", color: "var(--stack)",
+    patterns: [
+      {
+        name: "Classic Stack Problems",
+        questions: [
+          { t: "Valid Parentheses", d: "easy", url: "https://leetcode.com/problems/valid-parentheses/", src: "lc" },
+          { t: "Min Stack", d: "med", url: "https://leetcode.com/problems/min-stack/", src: "lc" },
+          { t: "Implement Stack using Queues", d: "easy", url: "https://leetcode.com/problems/implement-stack-using-queues/", src: "lc" },
+          { t: "Implement Queue using Stacks", d: "easy", url: "https://leetcode.com/problems/implement-queue-using-stacks/", src: "lc" },
+          { t: "Baseball Game", d: "easy", url: "https://leetcode.com/problems/baseball-game/", src: "lc" },
+          { t: "Removing Stars From a String", d: "med", url: "https://leetcode.com/problems/removing-stars-from-a-string/", src: "lc" },
+        ]
+      },
+      {
+        name: "Expression Evaluation",
+        questions: [
+          { t: "Evaluate Reverse Polish Notation", d: "med", url: "https://leetcode.com/problems/evaluate-reverse-polish-notation/", src: "lc" },
+          { t: "Basic Calculator", d: "hard", url: "https://leetcode.com/problems/basic-calculator/", src: "lc" },
+          { t: "Basic Calculator II", d: "med", url: "https://leetcode.com/problems/basic-calculator-ii/", src: "lc" },
+          { t: "Basic Calculator III", d: "hard", url: "https://leetcode.com/problems/basic-calculator-iii/", src: "lc" },
+        ]
+      },
+      {
+        name: "Decode / Nested Structures",
+        questions: [
+          { t: "Decode String", d: "med", url: "https://leetcode.com/problems/decode-string/", src: "lc" },
+          { t: "Flatten Nested List Iterator", d: "med", url: "https://leetcode.com/problems/flatten-nested-list-iterator/", src: "lc" },
+          { t: "Score of Parentheses", d: "med", url: "https://leetcode.com/problems/score-of-parentheses/", src: "lc" },
+          { t: "Mini Parser", d: "med", url: "https://leetcode.com/problems/mini-parser/", src: "lc" },
+          { t: "Ternary Expression Parser", d: "med", url: "https://leetcode.com/problems/ternary-expression-parser/", src: "lc" },
+        ]
+      },
+      {
+        name: "Queue Design",
+        questions: [
+          { t: "Design Circular Queue", d: "med", url: "https://leetcode.com/problems/design-circular-queue/", src: "lc" },
+          { t: "Design Circular Deque", d: "med", url: "https://leetcode.com/problems/design-circular-deque/", src: "lc" },
+          { t: "Design Hit Counter", d: "med", url: "https://leetcode.com/problems/design-hit-counter/", src: "lc" },
+          { t: "Moving Average from Data Stream", d: "easy", url: "https://leetcode.com/problems/moving-average-from-data-stream/", src: "lc" },
+          { t: "Number of Recent Calls", d: "easy", url: "https://leetcode.com/problems/number-of-recent-calls/", src: "lc" },
+        ]
+      },
+      {
+        name: "Monotonic Stack (Advanced)",
+        questions: [
+          { t: "Online Stock Span", d: "med", url: "https://leetcode.com/problems/online-stock-span/", src: "lc" },
+          { t: "132 Pattern", d: "med", url: "https://leetcode.com/problems/132-pattern/", src: "lc" },
+          { t: "Remove K Digits", d: "med", url: "https://leetcode.com/problems/remove-k-digits/", src: "lc" },
+          { t: "Asteroid Collision", d: "med", url: "https://leetcode.com/problems/asteroid-collision/", src: "lc" },
+          { t: "Buildings With an Ocean View", d: "med", url: "https://leetcode.com/problems/buildings-with-an-ocean-view/", src: "lc" },
+        ]
+      },
+    ]
+  },
 ];
 
 // =========== company tags ===========
@@ -1285,6 +1589,136 @@ const TAGS = {
   "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/": ["Amazon","Google","Apple","Meta","Microsoft"],
   "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/": ["Amazon","Google"],
   "https://leetcode.com/problems/largest-color-value-in-a-directed-graph/": ["Google","Amazon"],
+
+  // === Dynamic Programming ===
+  "https://leetcode.com/problems/climbing-stairs/": ["Amazon","Google","Microsoft","Apple","Bloomberg","Adobe"],
+  "https://leetcode.com/problems/min-cost-climbing-stairs/": ["Amazon","Microsoft","Adobe"],
+  "https://leetcode.com/problems/house-robber/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple"],
+  "https://leetcode.com/problems/house-robber-ii/": ["Amazon","Google","Microsoft","Meta"],
+  "https://leetcode.com/problems/decode-ways/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/fibonacci-number/": ["Amazon","Microsoft","Apple"],
+  "https://leetcode.com/problems/unique-paths/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe","Goldman Sachs"],
+  "https://leetcode.com/problems/unique-paths-ii/": ["Amazon","Google","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/minimum-path-sum/": ["Amazon","Google","Microsoft","Meta","Bloomberg"],
+  "https://leetcode.com/problems/triangle/": ["Amazon","Microsoft","Adobe"],
+  "https://leetcode.com/problems/dungeon-game/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/maximal-square/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple"],
+  "https://leetcode.com/problems/maximal-rectangle/": ["Amazon","Microsoft","Google","Meta"],
+  "https://leetcode.com/problems/partition-equal-subset-sum/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/target-sum/": ["Amazon","Google","Microsoft","Meta","Bloomberg"],
+  "https://leetcode.com/problems/last-stone-weight-ii/": ["Amazon","Google"],
+  "https://leetcode.com/problems/coin-change/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe","Goldman Sachs"],
+  "https://leetcode.com/problems/coin-change-ii/": ["Amazon","Google","Microsoft","Meta","Bloomberg"],
+  "https://leetcode.com/problems/integer-break/": ["Amazon","Microsoft","Google"],
+  "https://leetcode.com/problems/perfect-squares/": ["Amazon","Microsoft","Google","Bloomberg"],
+  "https://leetcode.com/problems/longest-common-subsequence/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple"],
+  "https://leetcode.com/problems/edit-distance/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe","Goldman Sachs"],
+  "https://leetcode.com/problems/shortest-common-supersequence/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/delete-operation-for-two-strings/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/longest-palindromic-subsequence/": ["Amazon","Microsoft","Google","Meta"],
+  "https://leetcode.com/problems/distinct-subsequences/": ["Amazon","Google","Meta"],
+  "https://leetcode.com/problems/longest-increasing-subsequence/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/russian-doll-envelopes/": ["Google","Amazon","Microsoft"],
+  "https://leetcode.com/problems/number-of-longest-increasing-subsequence/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/maximum-length-of-pair-chain/": ["Amazon","Microsoft","Google"],
+  "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/": ["Amazon","Microsoft","Meta","Bloomberg","Apple","Adobe","Goldman Sachs"],
+  "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/": ["Amazon","Microsoft","Meta","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/": ["Amazon","Microsoft","Meta","Bloomberg"],
+  "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/": ["Amazon","Google","Microsoft","Meta"],
+  "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/": ["Amazon","Microsoft","Google","Meta"],
+  "https://leetcode.com/problems/longest-palindromic-substring/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/palindromic-substrings/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple"],
+  "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/": ["Amazon","Google"],
+  "https://leetcode.com/problems/palindrome-partitioning-ii/": ["Amazon","Google","Microsoft","Meta"],
+  "https://leetcode.com/problems/burst-balloons/": ["Amazon","Google","Microsoft","Meta"],
+  "https://leetcode.com/problems/strange-printer/": ["Amazon","Google"],
+  "https://leetcode.com/problems/stone-game/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/stone-game-ii/": ["Amazon","Google"],
+  "https://leetcode.com/problems/minimum-cost-tree-from-leaf-values/": ["Amazon","Google"],
+  "https://leetcode.com/problems/word-break/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe","Goldman Sachs","Flipkart"],
+  "https://leetcode.com/problems/word-break-ii/": ["Amazon","Google","Microsoft","Meta","Bloomberg"],
+  "https://leetcode.com/problems/wildcard-matching/": ["Amazon","Google","Microsoft","Meta","Bloomberg"],
+  "https://leetcode.com/problems/regular-expression-matching/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/interleaving-string/": ["Amazon","Google","Microsoft","Meta"],
+  "https://leetcode.com/problems/partition-to-k-equal-sum-subsets/": ["Amazon","Google","Microsoft","Meta"],
+  "https://leetcode.com/problems/shortest-path-visiting-all-nodes/": ["Google","Amazon","Microsoft"],
+  "https://leetcode.com/problems/number-of-ways-to-wear-different-hats-to-each-other/": ["Google","Amazon"],
+
+  // === Heap / Priority Queue ===
+  "https://leetcode.com/problems/kth-largest-element-in-an-array/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe","Goldman Sachs"],
+  "https://leetcode.com/problems/kth-largest-element-in-a-stream/": ["Amazon","Microsoft","Bloomberg","Adobe"],
+  "https://leetcode.com/problems/k-closest-points-to-origin/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/top-k-frequent-words/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple"],
+  "https://leetcode.com/problems/find-k-closest-elements/": ["Amazon","Google","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/sort-characters-by-frequency/": ["Amazon","Google","Microsoft","Meta","Bloomberg"],
+  "https://leetcode.com/problems/find-median-from-data-stream/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe","Goldman Sachs"],
+  "https://leetcode.com/problems/sliding-window-median/": ["Amazon","Google","Meta"],
+  "https://leetcode.com/problems/ipo/": ["Google","Amazon","Microsoft"],
+  "https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple"],
+  "https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/": ["Google","Amazon","Microsoft"],
+  "https://leetcode.com/problems/find-k-pairs-with-smallest-sums/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/task-scheduler/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe","Goldman Sachs"],
+  "https://leetcode.com/problems/reorganize-string/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/rearrange-string-k-distance-apart/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/maximum-frequency-stack/": ["Amazon","Google","Microsoft","Meta","Bloomberg"],
+  "https://leetcode.com/problems/furthest-building-you-can-reach/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/minimum-number-of-refueling-stops/": ["Amazon","Google"],
+  "https://leetcode.com/problems/minimum-cost-to-hire-k-workers/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/maximum-performance-of-a-team/": ["Amazon","Google","Meta"],
+  "https://leetcode.com/problems/trapping-rain-water-ii/": ["Amazon","Google","Microsoft"],
+
+  // === Backtracking ===
+  "https://leetcode.com/problems/subsets/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/subsets-ii/": ["Amazon","Microsoft","Bloomberg","Meta"],
+  "https://leetcode.com/problems/letter-case-permutation/": ["Amazon","Google","Microsoft","Adobe"],
+  "https://leetcode.com/problems/permutations/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe","Goldman Sachs"],
+  "https://leetcode.com/problems/permutations-ii/": ["Amazon","Microsoft","Bloomberg","Meta","Apple"],
+  "https://leetcode.com/problems/next-permutation/": ["Amazon","Microsoft","Bloomberg","Apple","Adobe","Meta","Google"],
+  "https://leetcode.com/problems/permutation-sequence/": ["Amazon","Google","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/combinations/": ["Amazon","Microsoft","Bloomberg","Adobe"],
+  "https://leetcode.com/problems/combination-sum/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/combination-sum-ii/": ["Amazon","Microsoft","Meta","Bloomberg"],
+  "https://leetcode.com/problems/combination-sum-iii/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/letter-combinations-of-a-phone-number/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe","Goldman Sachs"],
+  "https://leetcode.com/problems/n-queens/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/n-queens-ii/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/sudoku-solver/": ["Amazon","Microsoft","Apple","Bloomberg","Adobe","Meta","Google"],
+  "https://leetcode.com/problems/word-search/": ["Amazon","Microsoft","Meta","Bloomberg","Apple","Adobe","Google"],
+  "https://leetcode.com/problems/palindrome-partitioning/": ["Amazon","Microsoft","Meta","Bloomberg","Apple","Adobe","Google"],
+  "https://leetcode.com/problems/restore-ip-addresses/": ["Amazon","Microsoft","Meta","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/expression-add-operators/": ["Amazon","Microsoft","Meta","Bloomberg","Google"],
+  "https://leetcode.com/problems/remove-invalid-parentheses/": ["Amazon","Meta","Bloomberg","Google","Microsoft"],
+  "https://leetcode.com/problems/generate-parentheses/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe","Goldman Sachs"],
+  "https://leetcode.com/problems/different-ways-to-add-parentheses/": ["Amazon","Google","Microsoft"],
+  "https://leetcode.com/problems/beautiful-arrangement/": ["Amazon","Microsoft","Adobe"],
+  "https://leetcode.com/problems/unique-binary-search-trees-ii/": ["Amazon","Google","Microsoft","Meta","Bloomberg"],
+
+  // === Stack & Queue ===
+  "https://leetcode.com/problems/valid-parentheses/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe","Goldman Sachs","Flipkart"],
+  "https://leetcode.com/problems/min-stack/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe","Goldman Sachs"],
+  "https://leetcode.com/problems/implement-stack-using-queues/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/implement-queue-using-stacks/": ["Amazon","Microsoft","Bloomberg","Meta","Apple"],
+  "https://leetcode.com/problems/baseball-game/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/removing-stars-from-a-string/": ["Amazon","Microsoft","Meta"],
+  "https://leetcode.com/problems/evaluate-reverse-polish-notation/": ["Amazon","Microsoft","Meta","Bloomberg","Apple","Adobe","Goldman Sachs","LinkedIn"],
+  "https://leetcode.com/problems/basic-calculator/": ["Amazon","Google","Microsoft","Meta","Bloomberg"],
+  "https://leetcode.com/problems/basic-calculator-ii/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe"],
+  "https://leetcode.com/problems/basic-calculator-iii/": ["Google","Amazon","Microsoft"],
+  "https://leetcode.com/problems/decode-string/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple","Adobe","Goldman Sachs"],
+  "https://leetcode.com/problems/flatten-nested-list-iterator/": ["Amazon","Google","Microsoft","Meta","Bloomberg","Apple"],
+  "https://leetcode.com/problems/score-of-parentheses/": ["Amazon","Google","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/mini-parser/": ["Amazon","Google"],
+  "https://leetcode.com/problems/ternary-expression-parser/": ["Amazon","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/design-circular-queue/": ["Amazon","Microsoft","Bloomberg","Google"],
+  "https://leetcode.com/problems/design-circular-deque/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/design-hit-counter/": ["Amazon","Google","Microsoft","Bloomberg","LinkedIn"],
+  "https://leetcode.com/problems/moving-average-from-data-stream/": ["Amazon","Microsoft","Bloomberg","LinkedIn"],
+  "https://leetcode.com/problems/number-of-recent-calls/": ["Amazon","Microsoft"],
+  "https://leetcode.com/problems/online-stock-span/": ["Amazon","Microsoft","Bloomberg","Google"],
+  "https://leetcode.com/problems/132-pattern/": ["Amazon","Microsoft","Bloomberg","Google"],
+  "https://leetcode.com/problems/remove-k-digits/": ["Amazon","Google","Microsoft","Bloomberg"],
+  "https://leetcode.com/problems/asteroid-collision/": ["Amazon","Microsoft","Bloomberg","Meta","Apple","Google"],
+  "https://leetcode.com/problems/buildings-with-an-ocean-view/": ["Amazon","Meta","Bloomberg","Google"],
 };
 
 function tagsFor(url) { return TAGS[url] || []; }
